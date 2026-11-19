@@ -108,3 +108,49 @@ test_that("matrix printing works", {
     print_matrix(structure(diag(3), dimnames = list(c("la", "le", "lu"), c("x", "y", "z"))))
   })
 })
+
+test_that("matrix printing works if few rows or columns are shown", {
+  expect_snapshot(
+    print_matrix(x = matrix(1:12, nrow = 4), rowdots = 2)
+  )
+  expect_snapshot(
+    print_matrix(x = matrix(1:12, nrow = 3), coldots = 2)
+  )
+  expect_snapshot(
+    print_matrix(x = matrix(1:8, nrow = 4), rowdots = 1)
+  )
+  expect_snapshot(
+    print_matrix(x = matrix(1:8, nrow = 2), coldots = 1)
+  )
+})
+
+test_that("matrix printing works without rows or columns", {
+  expect_snapshot(
+    print_matrix(x = matrix(numeric(), nrow = 0, ncol = 3))
+  )
+  expect_snapshot(
+    print_matrix(x = matrix(numeric(), nrow = 3, ncol = 0))
+  )
+  expect_snapshot(
+    print_matrix(x = numeric())
+  )
+})
+
+test_that("matrix printing reports the type of the input", {
+  expect_snapshot(
+    print_matrix(x = 1:10)
+  )
+  expect_snapshot(
+    print_matrix(x = c(1.234, 2, 3))
+  )
+})
+
+test_that("matrix printing checks and returns the input", {
+  expect_error(
+    print_matrix(x = list(1, 2)),
+    "Input `x` is bad"
+  )
+  x <- matrix(1.23456, nrow = 3, ncol = 3)
+  utils::capture.output(out <- print_matrix(x))
+  expect_identical(out, x)
+})

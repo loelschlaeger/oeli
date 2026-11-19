@@ -19,19 +19,26 @@ print_matrix(
 The object to be printed.}
 
 \item{rowdots}{[\code{integer(1)}]\cr
-The row number which is replaced by \code{...}.}
+The row number which is replaced by \code{...} (together with all following
+rows except for the last one). All rows are printed if this would hide only
+a single row.}
 
 \item{coldots}{[\code{integer(1)}]\cr
-The column number which is replaced by \code{...}.}
+The column number which is replaced by \code{...} (together with all
+following columns except for the last one). All columns are printed if this
+would hide only a single column.
+
+If \code{x} is a vector, its elements from position \code{coldots} on are
+replaced by \code{...} (except for the last one).}
 
 \item{digits}{[\code{integer(1)}]\cr
 The number of printed decimal places if input \code{x} is \code{numeric}.}
 
 \item{label}{[\code{character(1)}]\cr
-A label for \code{x}. Only printed if \code{simplify = FALSE}.}
+A label for \code{x}, which is printed in front.}
 
 \item{simplify}{[\code{logical(1)}]\cr
-Simplify the output?}
+Print a matrix on a single line?}
 
 \item{details}{[\code{logical(1)}]\cr
 Print the type and dimension of \code{x}?}

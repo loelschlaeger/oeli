@@ -22,7 +22,7 @@ Simulation results can be saved to disk, allowing you to restore the results
 if the R session is interrupted or crashes before the simulation completes.
 To enable backup, set \code{backup = TRUE} in the \verb{$go()} method, which will
 create a backup directory at the location specified by \code{path}.
-To restore, use \code{Simulator$initialize(use_backup = path)}.
+To restore, use \code{Simulator$new(use_backup = path)}.
 }
 
 \subsection{More runs and re-run}{
@@ -54,12 +54,13 @@ progressr::handlers(
 }
 }
 \examples{
+\dontshow{if (all(vapply(c("dplyr", "future.apply", "glue", "progressr", "tibble"), requireNamespace, logical(1), quietly = TRUE))) withAutoprint(\{ # examplesIf}
 # 1. Initialize a new simulation setup:
 object <- Simulator$new(verbose = TRUE)
 
 # 2. Define function `f` and arguments (if any):
 f <- function(x, y = 1) {
-  Sys.sleep(runif(1)) # to see progress updates
+  Sys.sleep(0.1) # to see progress updates
   x + y
 }
 x_args <- list(1, 2)
@@ -91,6 +92,7 @@ print(object_restored)
 
 # 8. Run more simulations and pending simulations (if any):
 object_restored$go(runs = 2)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other simulation helpers:
@@ -101,7 +103,10 @@ Other simulation helpers:
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
 \code{\link[=gaussian_tv]{gaussian_tv()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{simulation}

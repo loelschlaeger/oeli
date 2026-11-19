@@ -23,9 +23,12 @@
 #' @param prefix \[`character(1)`\]\cr
 #' A prefix for the thrown error message, only relevant if `error` is `TRUE`.
 #'
+#' It is formatted via the `{cli}` package and can hence refer to `var_name` in
+#' curly brackets (as the default value does).
+#'
 #' @return
 #' `TRUE` if `check` is `TRUE` (or any element in `check` is `TRUE`, if `check`
-#' is a `list`) . Else, depending on `error`:
+#' is a `list`). Else, depending on `error`:
 #'
 #' - If `error` is `TRUE`, throws an error.
 #' - If `error` is `FALSE`, returns `FALSE`.
@@ -56,22 +59,31 @@
 #' )
 #'
 #' ### standardized check response
-#' \dontrun{
+#' try(
+#'   input_check_response(
+#'     check = checkmate::check_character(y),
+#'     var_name = "y",
+#'     error = TRUE
+#'   )
+#' )
+#'
+#' try(
+#'   input_check_response(
+#'     check = list(
+#'       checkmate::check_flag(x),
+#'       checkmate::check_character(y)
+#'     ),
+#'     var_name = "y",
+#'     error = TRUE
+#'   )
+#' )
+#'
+#' ### no error
 #' input_check_response(
 #'   check = checkmate::check_character(y),
 #'   var_name = "y",
-#'   error = TRUE
+#'   error = FALSE
 #' )
-#'
-#' input_check_response(
-#'   check = list(
-#'     checkmate::check_flag(x),
-#'     checkmate::check_character(y)
-#'   ),
-#'   var_name = "y",
-#'   error = TRUE
-#' )
-#' }
 
 input_check_response <- function(
     check,
@@ -90,8 +102,9 @@ input_check_response <- function(
     if (isTRUE(error)) {
       checkmate::assert_string(prefix, null.ok = TRUE)
       if (length(check_msg) > 1) {
+        alternatives <- paste0("- {check_msg[[", seq_along(check_msg), "]]}")
         cli::cli_abort(
-          c(paste(prefix, "Either:"), paste0("- ", check_msg)),
+          c(paste(prefix, "Either:"), alternatives),
           call = NULL
         )
       } else {

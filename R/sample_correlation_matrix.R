@@ -13,8 +13,8 @@
 #' \code{dim}.
 #'
 #' @param scale \[`matrix()`\]\cr
-#' The scale covariance matrix of the inverse Wishart distribution of dimension
-#' \code{dim}.
+#' The positive definite scale covariance matrix of the inverse Wishart
+#' distribution of dimension \code{dim}.
 #'
 #' @return
 #' A correlation \code{matrix}.
@@ -32,7 +32,7 @@ sample_correlation_matrix <- function(
   cov <- sample_covariance_matrix(
     dim = dim, df = df, scale = scale, diag = FALSE
   )
-  D <- diag(1 / sqrt(diag(cov)))
+  D <- diag(1 / sqrt(diag(cov)), nrow = dim)
   cor <- D %*% cov %*% D
   diag(cor) <- 1
   cor[cor > 1] <- 1

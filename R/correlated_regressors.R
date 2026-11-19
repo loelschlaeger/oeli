@@ -19,14 +19,18 @@
 #' \describe{
 #'   \item{discrete distributions}{
 #'     \itemize{
-#'       \item Poisson: `list(type = "poisson", lambda = ...)`
-#'       \item categorical: `list(type = "categorical", p = c(...))`
+#'       \item Poisson: `list(type = "poisson", lambda = ...)` with a positive
+#'         `lambda`
+#'       \item categorical: `list(type = "categorical", p = c(...))` with a
+#'         probability vector `p`
 #'     }
 #'   }
 #'   \item{continuous distributions}{
 #'     \itemize{
-#'       \item normal: `list(type = "normal", mean = ..., sd = ...)`
-#'       \item uniform: `list(type = "uniform", min = ..., max = ...)`
+#'       \item normal: `list(type = "normal", mean = ..., sd = ...)` with a
+#'         positive `sd`
+#'       \item uniform: `list(type = "uniform", min = ..., max = ...)` with
+#'         `min` smaller than `max`
 #'     }
 #'   }
 #' }
@@ -42,14 +46,20 @@
 #' @return
 #' A \code{data.frame} with \code{n} rows and \code{length(labels)} columns.
 #'
+#' @details
+#' Regressors with custom marginal distributions are simulated via the
+#' `{SimMultiCorrData}` package, which is only suggested by this package and
+#' hence needs to be installed in this case.
+#'
+#' In general, not every correlation is possible for given marginal
+#' distributions. A correlation outside the possible range is replaced by the
+#' closest possible value, in which case a warning is thrown.
+#'
 #' @keywords simulation
 #' @family simulation helpers
 #' @export
 #'
-#' @references
-#' This function heavily depends on the `{SimMultiCorrData}` package.
-#'
-#' @examples
+#' @examplesIf requireNamespace("SimMultiCorrData", quietly = TRUE)
 #' labels <- c("P", "C", "N1", "N2", "U")
 #' n <- 100
 #' marginals <- list(
@@ -93,7 +103,7 @@ correlated_regressors <- function(
   P <- length(labels)
   input_check_response(
     checkmate::check_list(
-      marginals, types = list(), any.missing = FALSE, max.len = P,
+      marginals, types = "list", any.missing = FALSE, max.len = P,
       names = "strict"
     ),
     "marginals"
@@ -130,6 +140,12 @@ correlated_regressors <- function(
 
   } else {
 
+    ### check if suggested package is installed
+    require_packages(
+      "SimMultiCorrData",
+      "The function `correlated_regressors()` with custom marginals"
+    )
+
     ### interpret marginal distributions
     marginals_class <- character(P)
     marginals_info <- character(P)
@@ -146,7 +162,7 @@ correlated_regressors <- function(
         ### check structure
         input_check_response(
           checkmate::check_list(
-            marginals[labels[p]], names = "strict", any.missing = FALSE
+            marginals[[labels[p]]], names = "strict", any.missing = FALSE
           ),
           "marginals",
           prefix = paste0(
@@ -171,6 +187,14 @@ correlated_regressors <- function(
           lambda_p <- marginals[[labels[p]]][["lambda"]]
           input_check_response(
             checkmate::check_number(lambda_p, lower = 0, finite = TRUE),
+            "marginals",
+            prefix = paste0(
+              "Element {.val lambda} of element {.val ", labels[p],
+              "} in input {.var {var_name}} is bad:"
+            )
+          )
+          input_check_response(
+            if (lambda_p > 0) TRUE else "Must be positive",
             "marginals",
             prefix = paste0(
               "Element {.val lambda} of element {.val ", labels[p],
@@ -218,6 +242,14 @@ correlated_regressors <- function(
               "} in input {.var {var_name}} is bad:"
             )
           )
+          input_check_response(
+            if (normal_sd_p > 0) TRUE else "Must be positive",
+            "marginals",
+            prefix = paste0(
+              "Element {.val sd} of element {.val ", labels[p],
+              "} in input {.var {var_name}} is bad:"
+            )
+          )
           M <- cbind(M, SimMultiCorrData::calc_theory(
             Dist = "Gaussian",
             params = c(normal_mean_p, normal_sd_p)
@@ -240,9 +272,19 @@ correlated_regressors <- function(
           )
           uniform_max_p <- marginals[[labels[p]]][["max"]]
           input_check_response(
-            checkmate::check_number(
-              uniform_max_p, lower = uniform_min_p, finite = TRUE
-            ),
+            checkmate::check_number(uniform_max_p, finite = TRUE),
+            "marginals",
+            prefix = paste0(
+              "Element {.val max} of element {.val ", labels[p],
+              "} in input {.var {var_name}} is bad:"
+            )
+          )
+          input_check_response(
+            if (uniform_max_p > uniform_min_p) {
+              TRUE
+            } else {
+              "Must be greater than element 'min'"
+            },
             "marginals",
             prefix = paste0(
               "Element {.val max} of element {.val ", labels[p],
@@ -324,16 +366,20 @@ correlated_regressors <- function(
     ### report info about correlation limits
     for (i in seq_len(P - 1)) {
       for (j in (i + 1):P) {
+
+        ### positions in the input 'correlation'
+        p <- min(marginals_order[c(i, j)])
+        q <- max(marginals_order[c(i, j)])
         if (correlation[i, j] < valid$L_rho[i, j]) {
           cli::cli_warn(
-            "{.code correlation[{i},{j}] = {correlation[i,j]}} not possible
+            "{.code correlation[{p},{q}] = {correlation[i,j]}} not possible
             (too small), increased to {valid$L_rho[i,j]}"
           )
           correlation[i, j] <- correlation[j, i] <- valid$L_rho[i, j]
         }
         if (correlation[i, j] > valid$U_rho[i, j]) {
           cli::cli_warn(
-            "{.code correlation[{i},{j}] = {correlation[i,j]}} not possible
+            "{.code correlation[{p},{q}] = {correlation[i,j]}} not possible
             (too large), decreased to {valid$U_rho[i,j]}"
           )
           correlation[i, j] <- correlation[j, i] <- valid$U_rho[i, j]

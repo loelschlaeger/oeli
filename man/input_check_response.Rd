@@ -29,11 +29,14 @@ If \code{check} is not \code{TRUE} (or no element in \code{check} is \code{TRUE}
 a \code{list}), throw an error?}
 
 \item{prefix}{[\code{character(1)}]\cr
-A prefix for the thrown error message, only relevant if \code{error} is \code{TRUE}.}
+A prefix for the thrown error message, only relevant if \code{error} is \code{TRUE}.
+
+It is formatted via the \code{{cli}} package and can hence refer to \code{var_name} in
+curly brackets (as the default value does).}
 }
 \value{
 \code{TRUE} if \code{check} is \code{TRUE} (or any element in \code{check} is \code{TRUE}, if \code{check}
-is a \code{list}) . Else, depending on \code{error}:
+is a \code{list}). Else, depending on \code{error}:
 \itemize{
 \item If \code{error} is \code{TRUE}, throws an error.
 \item If \code{error} is \code{FALSE}, returns \code{FALSE}.
@@ -65,22 +68,31 @@ input_check_response(
 )
 
 ### standardized check response
-\dontrun{
+try(
+  input_check_response(
+    check = checkmate::check_character(y),
+    var_name = "y",
+    error = TRUE
+  )
+)
+
+try(
+  input_check_response(
+    check = list(
+      checkmate::check_flag(x),
+      checkmate::check_character(y)
+    ),
+    var_name = "y",
+    error = TRUE
+  )
+)
+
+### no error
 input_check_response(
   check = checkmate::check_character(y),
   var_name = "y",
-  error = TRUE
+  error = FALSE
 )
-
-input_check_response(
-  check = list(
-    checkmate::check_flag(x),
-    checkmate::check_character(y)
-  ),
-  var_name = "y",
-  error = TRUE
-)
-}
 }
 \seealso{
 Other package helpers:

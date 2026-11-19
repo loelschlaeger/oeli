@@ -1,3 +1,18 @@
+# oeli 0.8.0
+
+* Added functions `sobol_points()`, `halton_points()`, and `lhs_points()` that
+  generate space-filling points in the unit cube.
+
+* Moved `{benchmarkme}`, `{cubature}`, `{dplyr}`, `{future}`, `{future.apply}`,
+  `{glue}`, `{progressr}`, `{SimMultiCorrData}`, and `{tibble}` from `Imports`
+  to `Suggests`. The functions that need them check whether they are installed.
+  
+* Improved error messages.
+
+* Small bug fixes.
+
+* Small documentation fixes.
+
 # oeli 0.7.9
 
 * Moved `{ggplot2}` and `{hexSticker}` from `Imports` to `Suggests`.

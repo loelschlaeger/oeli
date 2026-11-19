@@ -50,13 +50,16 @@ convenience, then \code{rep(mean, p)} is considered.}
 \item{Sigma}{[\code{matrix()}]\cr
 The covariance matrix of dimension \code{p}.
 
+For \code{dmvnorm()}, it must be positive definite.
+
 For \code{rmvnorm()}, arbitrary dimensions (i.e., full rows and corresponding
-columns) of \code{Sigma} can be \code{0}.
+columns) of \code{Sigma} can be \code{0}, and the remaining dimensions must be
+positive definite.
 
 For the functions without suffix \verb{_cpp} and if \code{p = 1}, it can also be a
-single \code{numeric} for convenience. Note that \code{Sigma} is this case is a
+single \code{numeric} for convenience. Note that \code{Sigma} in this case is a
 variance, which is a different format than in \code{stats::dnorm()} or
-\code{stats::rnorm}, which require a standard deviation.}
+\code{stats::rnorm()}, which require a standard deviation.}
 
 \item{log}{[\code{logical(1)}]\cr
 For \code{dmvnorm()}, return the logarithm of the density value?
@@ -153,7 +156,10 @@ Other simulation helpers:
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
 \code{\link[=gaussian_tv]{gaussian_tv()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{distribution}

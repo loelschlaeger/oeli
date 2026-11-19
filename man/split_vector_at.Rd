@@ -26,7 +26,7 @@ x <- 1:10
 split_vector_at(x, c(2, 3, 5, 7))
 }
 \references{
-Based on https://stackoverflow.com/a/19274414.
+Based on \url{https://stackoverflow.com/a/19274414}.
 }
 \seealso{
 Other vector helpers:

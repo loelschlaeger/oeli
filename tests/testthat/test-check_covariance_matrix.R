@@ -52,3 +52,25 @@ test_that("check for covariance matrix works", {
     "Assertion on 'matrix_with_inf' failed: Must not have infinite values."
   )
 })
+
+test_that("check for empty covariance matrix works", {
+  empty_matrix <- matrix(numeric(), nrow = 0, ncol = 0)
+  expect_true(check_covariance_matrix(empty_matrix))
+  expect_true(test_covariance_matrix(empty_matrix))
+  expect_equal(
+    check_covariance_matrix(empty_matrix, dim = 1),
+    "Must be of dimension 1"
+  )
+})
+
+test_that("check for positive definite matrix works", {
+  expect_true(check_positive_definite(diag(2)))
+  expect_equal(
+    check_positive_definite(matrix(1, 2, 2)),
+    "Must be positive definite"
+  )
+  expect_equal(
+    check_positive_definite(matrix(0)),
+    "Must be positive definite"
+  )
+})

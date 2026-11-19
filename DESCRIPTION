@@ -1,7 +1,7 @@
 Package: oeli
 Type: Package
 Title: Some Utilities for Developing Data Science Software
-Version: 0.7.9
+Version: 0.8.0
 Authors@R: person(
     given = "Lennart", 
     family = "Oelschl\u00e4ger", 
@@ -17,33 +17,33 @@ Config/testthat/edition: 3
 Depends:
     R (>= 4.1.0)
 Imports: 
-    benchmarkme,
     checkmate,
     cli,
-    cubature,
-    dplyr,
-    future,
-    future.apply,
-    glue,
-    progressr,
+    mvtnorm,
     R6,
     Rcpp,
-    SimMultiCorrData,
     stats,
-    tibble,
     tools,
     utils
 LinkingTo:
     mvtnorm,
     Rcpp (>= 1.1.1),
-    RcppArmadillo,
-    testthat
+    RcppArmadillo
 Suggests:
+    benchmarkme,
+    cubature,
+    dplyr,
+    future,
+    future.apply,
     ggplot2,
+    glue,
     hexSticker,
     knitr,
+    progressr,
     rmarkdown,
+    SimMultiCorrData,
     testthat (>= 3.0.0),
+    tibble,
     xml2
 URL: https://github.com/loelschlaeger/oeli, http://loelschlaeger.de/oeli/
 BugReports: https://github.com/loelschlaeger/oeli/issues

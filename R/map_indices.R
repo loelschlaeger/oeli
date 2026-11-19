@@ -9,7 +9,7 @@
 #' An index vector, where each element specifies a group to be mapped from the
 #' sequence.
 #'
-#' @param n \[`integer`\]\cr
+#' @param n \[`integer(1)`\]\cr
 #' The size of each group of consecutive indices.
 #'
 #' @return
@@ -43,5 +43,8 @@ map_indices <- function(indices, n) {
     var_name = "n"
   )
   if (length(indices) == 0 || n == 0) return(integer(0))
-  unlist(lapply(indices, function(i) ((i - 1) * n + 1):(i * n)))
+  unlist(
+    lapply(indices, function(i) ((i - 1) * n + 1):(i * n)),
+    use.names = FALSE
+  )
 }

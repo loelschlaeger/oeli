@@ -24,11 +24,18 @@
 #' function_arguments(f)
 #' function_arguments(f, with_default = FALSE)
 #' function_arguments(f, with_ellipsis = FALSE)
+#' function_arguments(sum)
 
 function_arguments <- function(f, with_default = TRUE, with_ellipsis = TRUE) {
   checkmate::assert_function(f)
   checkmate::assert_flag(with_default)
   checkmate::assert_flag(with_ellipsis)
+  if (is.primitive(f)) {
+    f <- args(f)
+    if (is.null(f)) {
+      return(character())
+    }
+  }
   args <- formals(f)
   if (is.null(args)) {
     return(character())

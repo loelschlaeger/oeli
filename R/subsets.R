@@ -37,6 +37,8 @@ subsets <- function(v, n = seq_along(v)) {
     return(list())
   }
   unlist(lapply(n, function(i) {
-    utils::combn(v, i, simplify = FALSE)
+    utils::combn(
+      length(v), i, FUN = function(positions) v[positions], simplify = FALSE
+    )
   }), recursive = FALSE)
 }

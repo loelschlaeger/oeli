@@ -16,7 +16,8 @@ Argument names to exclude.
 Can be \code{NULL} (default) to not exclude any argument names.}
 }
 \value{
-A named \code{list}.
+A named \code{list} of the default values as (unevaluated) expressions,
+which is empty if no argument of \code{f} has a default value.
 }
 \description{
 This function returns the default function arguments (if any).

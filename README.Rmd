@@ -39,12 +39,12 @@ The following shows some demos. Click the headings for references on all availab
 The `hermann` data contains historical information on editions of the [Hermannslauf](https://de.wikipedia.org/wiki/Hermannslauf), including the date, temperature, and winning times for men and women:
 
 ```{r, hermann}
-hermann
+head(hermann)
 ```
 
 ### [Distributions](https://loelschlaeger.de/oeli/reference/index.html#distribution)
 
-The package has density, distribution, and sampling functions for some distributions not included in base R, like the Dirichlet:
+The package has density and sampling functions for some distributions not included in base R, like the Dirichlet:
 
 ```{r, dirichlet}
 ddirichlet(x = c(0.2, 0.3, 0.5), concentration = 1:3)

@@ -8,7 +8,7 @@
 #' An R expression to be evaluated.
 #'
 #' @param seconds \[`numeric(1)`\]\cr
-#' The number of seconds.
+#' The number of seconds. Can be \code{0} or \code{Inf} for no time limit.
 #'
 #' @param on_time_out \[`character(1)`\]\cr
 #' Defines what action to take if the evaluation time exceeded, either:
@@ -20,7 +20,8 @@
 #'
 #' @return
 #' The value of \code{expression} or, if the evaluation time exceeded, whatever
-#' is specified for \code{on_time_out}.
+#' is specified for \code{on_time_out}. Errors thrown by \code{expression}
+#' itself are passed on.
 #'
 #' @keywords simulation
 #' @family function helpers
@@ -46,9 +47,13 @@ timed <- function(
   tryCatch(
     expression,
     error = function(e) {
-      msg <- e$message
-      time_out <- grepl(
-        "reached elapsed time limit|reached CPU time limit", msg
+      msg <- conditionMessage(e)
+
+      ### R translates the error message of a reached time limit
+      time_limits <- c("reached elapsed time limit", "reached CPU time limit")
+      time_limits <- c(time_limits, gettext(time_limits, domain = "R"))
+      time_out <- any(
+        vapply(time_limits, grepl, logical(1), x = msg, fixed = TRUE)
       )
       if (time_out) {
         if (on_time_out == "error") {
@@ -58,7 +63,7 @@ timed <- function(
         }
         return(NULL)
       } else {
-        stop(msg, call. = FALSE)
+        stop(e)
       }
     }
   )

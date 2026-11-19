@@ -11,3 +11,20 @@ test_that("handling of an unknown error works", {
     "upps"
   )
 })
+
+test_that("curly brackets in the error message are kept", {
+  expect_error(
+    unexpected_error(msg = "Value {x} is bad"),
+    "Value {x} is bad",
+    fixed = TRUE
+  )
+  expect_error(
+    unexpected_error(msg = "Unbalanced { bracket"),
+    "Unbalanced { bracket",
+    fixed = TRUE
+  )
+  expect_error(
+    unexpected_error(),
+    "https://github.com/loelschlaeger/oeli/issues"
+  )
+})

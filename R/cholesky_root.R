@@ -5,13 +5,15 @@
 #' and, conversely, build a covariance matrix from its Cholesky root elements.
 #'
 #' @param cov \[`matrix()`\]\cr
-#' A covariance matrix.
+#' A positive definite covariance matrix.
 #'
 #' It can also be the zero matrix, in which case the Cholesky root is defined as
 #' the zero matrix.
 #'
 #' @param chol \[`numeric()`\]\cr
-#' Cholesky root elements.
+#' Cholesky root elements, i.e., the \code{p * (p + 1) / 2} elements of the
+#' lower-triangular Cholesky root of a covariance matrix of dimension \code{p}
+#' (column by column).
 #'
 #' @param unique \[`logical(1)`\]\cr
 #' Ensure that the Cholesky decomposition is unique by restricting the diagonal
@@ -22,6 +24,10 @@
 #' elements.
 #'
 #' For \code{\link{chol_to_cov}} a covariance \code{matrix}.
+#'
+#' For \code{\link{unique_chol}} a \code{numeric} \code{vector} of Cholesky
+#' root elements with a non-negative diagonal, which define the same covariance
+#' matrix as \code{chol}.
 #'
 #' @keywords transformation
 #' @family matrix helpers
@@ -47,6 +53,10 @@ cov_to_chol <- function(cov, unique = TRUE) {
   if (all(as.vector(cov) == 0)) {
     cov_chol <- cov
   } else {
+    input_check_response(
+      check_positive_definite(cov),
+      "cov"
+    )
     cov_chol <- t(chol(cov))
   }
   chol <- cov_chol[lower.tri(cov_chol, diag = TRUE)]
@@ -70,9 +80,17 @@ chol_to_cov <- function(chol) {
   }
   dim <- -0.5 + sqrt(0.25 + 2 * length(chol))
   input_check_response(
-    checkmate::check_count(dim, positive = TRUE),
-    prefix = "Value {.code -0.5 + sqrt(0.25 + 2 * length(chol))} is bad:"
+    if (checkmate::test_count(dim)) {
+      TRUE
+    } else {
+      paste(
+        "Must have length p * (p + 1) / 2 for an integer p, but has length",
+        length(chol)
+      )
+    },
+    "chol"
   )
+  dim <- as.integer(round(dim))
   cov <- matrix(0, dim, dim)
   cov[lower.tri(cov, diag = TRUE)] <- chol
   cov %*% t(cov)
@@ -91,9 +109,17 @@ unique_chol <- function(chol) {
   }
   dim <- -0.5 + sqrt(0.25 + 2 * length(chol))
   input_check_response(
-    checkmate::check_count(dim, positive = TRUE),
-    prefix = "Length of {.var chol} is bad:"
+    if (checkmate::test_count(dim)) {
+      TRUE
+    } else {
+      paste(
+        "Must have length p * (p + 1) / 2 for an integer p, but has length",
+        length(chol)
+      )
+    },
+    "chol"
   )
+  dim <- as.integer(round(dim))
   root <- matrix(0, dim, dim)
   root[lower.tri(root, diag = TRUE)] <- chol
   diagonal <- diag(root)

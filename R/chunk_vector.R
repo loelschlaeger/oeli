@@ -53,12 +53,16 @@ chunk_vector <- function(x, n, type = 1, strict = FALSE) {
   )
   if (strict) {
     input_check_response(
-      if (length(x) %% n == 0) TRUE else "Not a multiple of 'length(x)'",
+      if (length(x) %% n == 0) TRUE else "Must be a divisor of 'length(x)'",
       "n"
     )
   }
   if (type == 1) {
-    split(x, cut(seq_along(x), n, labels = FALSE))
+    if (n == 1 || length(x) == 0) {
+      split(x, rep(1L, length(x)))
+    } else {
+      split(x, cut(seq_along(x), n, labels = FALSE))
+    }
   } else {
     split(x, ceiling(seq_along(x) / n))
   }

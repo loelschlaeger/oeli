@@ -38,17 +38,17 @@
 #' @param confirm \[`logical(1)`\]\cr
 #' Prompted for confirmation?
 #'
-#' @param missing_identifier \[`logical(1)` | NA\]\cr
+#' @param missing_identifier \[`logical(1)` | `NA`\]\cr
 #' The value for not specified identifiers.
 #'
 #' @return
 #' The output depends on the method:
 #' - \code{$new()} returns a \code{Storage} object.
 #' - \code{$add()}, \code{$remove()}, and \code{$print()} invisibly return the
-#'   \code{Storage} object (to allow for method chaining)
-#' - \code{$get()} returns the requested element(s)
-#' - \code{$number()} returns an \code{integer}
-#' - \code{$indices()} return an \code{integer} \code{vector}
+#'   \code{Storage} object (to allow for method chaining).
+#' - \code{$get()} returns a \code{list} of the requested element(s).
+#' - \code{$number()} returns an \code{integer}.
+#' - \code{$indices()} returns an \code{integer} \code{vector}.
 #'
 #' @keywords indexing
 #' @family package helpers
@@ -120,6 +120,9 @@ Storage <- R6::R6Class(
       if (any(c("all", "!all") %in% identifier)) {
         stop("the identifier \"all\" is reserved", call. = FALSE)
       }
+      if (any(identifier %in% c("", "!"))) {
+        stop("an identifier must not be empty", call. = FALSE)
+      }
 
       ### inform user about action and request confirmation
       if (confirm) {
@@ -177,9 +180,11 @@ Storage <- R6::R6Class(
     },
 
     #' @description
-    #' removing elements
+    #' Removing elements.
     #' @param shift_ids \[`logical(1)`\]\cr
-    #' Shift ids when in-between elements are removed?
+    #' Shift ids when in-between elements are removed? If \code{FALSE}, the
+    #' other elements keep their ids and the removed elements are replaced by
+    #' \code{NULL}.
     remove = function(
       identifier = character(), ids = integer(), logical = "and",
       confirm = interactive() & self$confirm,
@@ -219,6 +224,10 @@ Storage <- R6::R6Class(
         )
       } else if (length(identifier) > 0) {
         ids <- private$get_ids(identifier = identifier, logical = logical)
+      }
+      ids <- intersect(ids, seq_along(private$elements))
+      if (length(ids) == 0) {
+        return(invisible(self))
       }
       if (shift_ids) {
         private$elements[ids] <- NULL
@@ -289,7 +298,7 @@ Storage <- R6::R6Class(
         cat("number of elements:", self$number(), "\n")
         cat("identifiers used:", self$identifier, "\n")
       } else {
-        cat("no elements saved yet")
+        cat("no elements saved yet\n")
       }
       invisible(self)
     }
@@ -317,7 +326,7 @@ Storage <- R6::R6Class(
       }
     },
 
-    #' @field missing_identifier \[`logical(1)`\]\cr
+    #' @field missing_identifier \[`logical(1)` | `NA`\]\cr
     #' The default value for not specified identifiers.
     missing_identifier = function(value) {
       if (missing(value)) {
@@ -334,7 +343,7 @@ Storage <- R6::R6Class(
       if (missing(value)) {
         private$.hide_warnings
       } else {
-        checkmate::assert_flag(value, na.ok = TRUE)
+        checkmate::assert_flag(value)
         private$.hide_warnings <- value
       }
     }
@@ -355,6 +364,9 @@ Storage <- R6::R6Class(
       ### check 'identifier' input
       if (!is.null(identifier)) {
         checkmate::assert_character(identifier, any.missing = FALSE)
+        if ("!all" %in% identifier) {
+          stop("the identifier \"all\" cannot be negated", call. = FALSE)
+        }
       }
 
       ### check 'confirm' input
@@ -380,8 +392,8 @@ Storage <- R6::R6Class(
     check_identifier_known = function(identifier, logical) {
       checkmate::assert_character(identifier, any.missing = FALSE, min.len = 1)
       checkmate::assert_choice(logical, c("and", "or"))
-      identifier_translated <- names(private$translate_identifier(identifier))
-      unknown <- which(!identifier_translated %in% c("all", self$identifier))
+      identifier_names <- sub("^!", "", identifier)
+      unknown <- which(!identifier_names %in% c("all", self$identifier))
       if (length(unknown) > 0) {
         if (!self$hide_warnings) {
           warning(
@@ -466,7 +478,6 @@ Storage <- R6::R6Class(
       confirmation <- user_confirm("Is that alright?", default = TRUE)
       if (!confirmation) {
         stop("Okay, then no.", call. = FALSE)
-        return(invisible(self))
       }
     },
     add_identifier = function(identifier, missing_identifier) {
@@ -487,8 +498,8 @@ Storage <- R6::R6Class(
         private$add_identifier(new_identifier, missing_identifier)
       }
       id <- private$next_id()
-      private$elements[[id]] <- x
-      private$ids[id, ] <- self$missing_identifier
+      private$elements[id] <- list(x)
+      private$ids[id, ] <- missing_identifier
       private$ids[id, names(identifier_bool)] <- identifier_bool
     },
     next_id = function() {

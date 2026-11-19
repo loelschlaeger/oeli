@@ -41,7 +41,7 @@ insert_vector_entry <- function(v, x, p) {
   checkmate::assert_atomic_vector(v)
   n <- length(v)
   checkmate::assert_integerish(
-    p, lower = 0, upper = n, unique = TRUE, max.len = n + 1
+    p, lower = 0, upper = n, unique = TRUE, max.len = n + 1, any.missing = FALSE
   )
   if (length(p) == 0) {
     return(v)

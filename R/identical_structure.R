@@ -1,10 +1,15 @@
 #' Check if two objects have identical structure
 #'
 #' @description
-#' This function determines whether two objects have the same structure,
-#' - which includes the \code{\link[base]{mode}}, \code{\link[base]{class}} and
-#'   dimension
-#' - but does *not* include concrete values or attributes.
+#' This function determines whether two objects have the same structure, where
+#' - two lists have the same structure if they have the same length and their
+#'   elements (compared in order and recursively) have the same
+#'   \code{\link[base]{mode}} and length,
+#' - and two other objects have the same structure if they have the same
+#'   \code{\link[base]{class}} and the same dimension (or the same length, if
+#'   they have no dimension).
+#'
+#' Note that concrete values, names, and other attributes are *not* compared.
 #'
 #' @param x,y \[`any`\]\cr
 #' Two objects.
@@ -19,11 +24,12 @@
 #'
 #' @references
 #' Inspired by \url{https://stackoverflow.com/a/45548885/15157768}.
-#
+#'
 #' @examples
 #' identical_structure(integer(1), 1L)
 #' identical_structure(diag(2), matrix(rnorm(4), 2, 2))
 #' identical_structure(diag(2), data.frame(diag(2)))
+#' identical_structure(list(1, "a"), list(2, "b"))
 
 identical_structure <- function(x, y) {
   compare_type <- function(x, y) {

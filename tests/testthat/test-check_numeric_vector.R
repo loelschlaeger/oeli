@@ -32,3 +32,27 @@ test_that("check for numeric vector works", {
     test_numeric_vector(NULL, null.ok = FALSE)
   )
 })
+
+test_that("check for numeric vector works in edge cases", {
+  expect_true(test_numeric_vector(numeric()))
+  expect_true(test_numeric_vector(1L))
+  expect_true(test_numeric_vector(c(a = 1, b = 2), names = "named"))
+  expect_false(test_numeric_vector(c(1, 2), names = "named"))
+  expect_true(test_numeric_vector(c(1, NA)))
+  expect_false(test_numeric_vector(c(1, NA), any.missing = FALSE))
+  expect_false(test_numeric_vector(c(1, Inf), finite = TRUE))
+  expect_false(test_numeric_vector(1:3, len = 2))
+  expect_false(test_numeric_vector(1:3, min.len = 4))
+  expect_false(test_numeric_vector(1:3, max.len = 2))
+  expect_false(test_numeric_vector(c(1, 1), unique = TRUE))
+  expect_false(test_numeric_vector(c(2, 1), sorted = TRUE))
+  expect_false(test_numeric_vector(c(1, 5), upper = 2))
+  expect_false(test_numeric_vector(TRUE))
+  expect_false(test_numeric_vector(list(1)))
+  expect_false(test_numeric_vector(factor(1)))
+
+  # Test the return value of the assertion
+  x <- c(1.5, 2)
+  expect_invisible(assert_numeric_vector(x))
+  expect_identical(assert_numeric_vector(x), x)
+})

@@ -1,4 +1,4 @@
-#' Namespace calls
+#' Find namespace calls
 #'
 #' @description
 #' This function searches for namespace calls in `.R` files, i.e., code lines of
@@ -15,7 +15,9 @@
 #' Simplify the output into a `list` of unique function names per package?
 #'
 #' @return
-#' A `data.frame`. If `as_list = TRUE`, a `list`.
+#' A `data.frame` with one row per namespace call and columns `file`,
+#' `line_number`, `call`, `pkg`, and `fun`. If `as_list = TRUE`, a `list` of
+#' unique function names per package.
 #'
 #' @keywords packaging
 #' @family package helpers

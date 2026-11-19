@@ -17,7 +17,7 @@ Put more probability on the diagonal?}
 A transition probability \code{matrix}.
 }
 \description{
-This function returns a random, squared matrix of dimension \code{dim}
+This function returns a random, square matrix of dimension \code{dim}
 that fulfills the properties of a transition probability matrix.
 }
 \examples{

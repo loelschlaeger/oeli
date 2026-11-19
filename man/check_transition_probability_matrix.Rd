@@ -34,7 +34,8 @@ Object to check.}
 The matrix dimension.}
 
 \item{tolerance}{[\code{numeric(1)}]\cr
-A non-negative tolerance value.}
+A non-negative tolerance value, which is used when checking whether the row
+sums are equal to 1.}
 
 \item{.var.name}{[\code{character(1)}]\cr
 Name of the checked object to print in assertions. Defaults to
@@ -47,15 +48,15 @@ Collection to store assertion messages. See \code{\link[checkmate]{AssertCollect
 Same as documented in \code{\link[checkmate]{check_matrix}}.
 }
 \description{
-These functions check whether the input is a transition probability matrix.
+These functions check whether the input is a transition probability matrix,
+i.e., a square matrix with values between 0 and 1 and with row sums equal
+to 1.
 }
 \examples{
 T <- matrix(c(0.8,  0.2,  0.1, 0.1,  0.7,  0.4, 0.1,  0.1,  0.6), nrow = 3)
 check_transition_probability_matrix(T)
 test_transition_probability_matrix(T)
-\dontrun{
-assert_transition_probability_matrix(T)
-}
+try(assert_transition_probability_matrix(T))
 }
 \seealso{
 Other matrix helpers:

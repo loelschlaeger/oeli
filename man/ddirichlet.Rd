@@ -20,7 +20,8 @@ rdirichlet(n = 1, concentration)
 A probability vector.}
 
 \item{concentration}{[\code{numeric()}]\cr
-A concentration vector of the same length as \code{x}.}
+A vector of positive concentration parameters (of the same length as \code{x}
+for \code{ddirichlet()}).}
 
 \item{log}{[\code{logical(1)}]\cr
 Return the logarithm of the density value?}
@@ -32,7 +33,8 @@ The number of requested samples.}
 For \code{ddirichlet()}: The density value.
 
 For \code{rdirichlet()}: If \code{n = 1} a \code{vector} of length \code{p}, else a \code{matrix} of
-dimension \code{n} times \code{p} with samples as rows.
+dimension \code{n} times \code{p} with samples as rows, where \code{p} is the length of
+\code{concentration}.
 }
 \description{
 The function \code{ddirichlet()} computes the density of a Dirichlet distribution.
@@ -62,7 +64,10 @@ Other simulation helpers:
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
 \code{\link[=gaussian_tv]{gaussian_tv()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{distribution}

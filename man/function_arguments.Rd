@@ -27,6 +27,7 @@ f <- function(a, b = 1, c = "", ...) { }
 function_arguments(f)
 function_arguments(f, with_default = FALSE)
 function_arguments(f, with_ellipsis = FALSE)
+function_arguments(sum)
 }
 \seealso{
 Other function helpers:

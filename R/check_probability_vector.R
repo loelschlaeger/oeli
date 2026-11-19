@@ -2,10 +2,12 @@
 #'
 #' @description
 #' These functions check whether the input fulfills the properties of a
-#' probability vector.
+#' probability vector, i.e., whether it is a numeric vector with values between
+#' 0 and 1 that add up to 1.
 #'
 #' @param tolerance \[`numeric(1)`\]\cr
-#' A non-negative tolerance value.
+#' A non-negative tolerance value, which is used when checking whether the
+#' values add up to 1.
 #'
 #' @inheritParams checkmate::check_numeric
 #'
@@ -20,9 +22,7 @@
 #' p <- c(0.2, 0.3, 0.6)
 #' check_probability_vector(p)
 #' test_probability_vector(p)
-#' \dontrun{
-#' assert_probability_vector(p)
-#' }
+#' try(assert_probability_vector(p))
 
 check_probability_vector <- function(
     x, len = NULL, tolerance = sqrt(.Machine$double.eps)

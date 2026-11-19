@@ -20,7 +20,7 @@ Silence messages?}
 Silence warnings?}
 }
 \value{
-Invisibly the expression \code{x}.
+Invisibly the value of \code{x}.
 }
 \description{
 This function silences warnings, messages and any \code{cat()} or \code{print()}
@@ -36,7 +36,8 @@ f <- function() {
 quiet(f())
 }
 \references{
-This function is a modified version of \code{\link[spsUtil]{quiet}}.
+This function is a modified version of \code{quiet()} from the \code{{spsUtil}}
+package.
 }
 \seealso{
 Other function helpers:

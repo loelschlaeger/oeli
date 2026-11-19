@@ -22,3 +22,10 @@ test_that("multiplication works", {
     character()
   )
 })
+
+test_that("occurrence info works without rows", {
+  x <- data.frame("A" = numeric(), "B" = character())
+  expect_equal(occurrence_info(x), c("", ""))
+  expect_equal(occurrence_info(x, relative = TRUE), c("", ""))
+  expect_equal(occurrence_info(x, named = TRUE), c("A: ", "B: "))
+})

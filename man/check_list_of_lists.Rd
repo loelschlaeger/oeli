@@ -35,16 +35,14 @@ Collection to store assertion messages. See \code{\link[checkmate]{AssertCollect
 Same as documented in \code{\link[checkmate]{check_list}}.
 }
 \description{
-These functions check whether the input is a list that contains list
+These functions check whether the input is a list that contains only list
 elements.
 }
 \examples{
 L <- list(list(1), list(2), 3)
 check_list_of_lists(L)
 test_list_of_lists(L)
-\dontrun{
-assert_list_of_lists(L)
-}
+try(assert_list_of_lists(L))
 }
 \seealso{
 Other list helpers:

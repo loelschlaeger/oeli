@@ -17,14 +17,15 @@
 #' Silence warnings?
 #'
 #' @return
-#' Invisibly the expression `x`.
+#' Invisibly the value of `x`.
 #'
 #' @keywords functional
 #' @family function helpers
 #' @export
 #'
 #' @references
-#' This function is a modified version of \code{\link[spsUtil]{quiet}}.
+#' This function is a modified version of `quiet()` from the `{spsUtil}`
+#' package.
 #'
 #' @examples
 #' f <- function() {
@@ -46,7 +47,7 @@ quiet <- function(
 
   ### silence code
   if (print_cat) {
-    sink(tempfile(), type = "output")
+    sink(nullfile(), type = "output")
     on.exit(sink())
   }
   if (warning && message) {

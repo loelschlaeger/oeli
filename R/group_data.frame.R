@@ -27,10 +27,10 @@
 
 group_data.frame <- function(df, by, keep_by = TRUE) {
   checkmate::assert_data_frame(df)
-  checkmate::assert_names(by, subset.of = names(df))
+  checkmate::assert_choice(by, names(df))
   checkmate::assert_flag(keep_by)
   lapply(
-    split(df, as.factor(df[, by])),
+    split(df, as.factor(df[[by]])),
     delete_columns_data.frame,
     column_names = if (keep_by) character() else by
   )

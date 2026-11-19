@@ -48,10 +48,12 @@ export(function_body)
 export(function_defaults)
 export(gaussian_tv)
 export(group_data.frame)
+export(halton_points)
 export(identical_structure)
 export(input_check_response)
 export(insert_matrix_column)
 export(insert_vector_entry)
+export(lhs_points)
 export(map_indices)
 export(match_arg)
 export(match_numerics)
@@ -85,6 +87,7 @@ export(sample_correlation_matrix)
 export(sample_covariance_matrix)
 export(sample_transition_probability_matrix)
 export(simulate_markov_chain)
+export(sobol_points)
 export(split_vector_at)
 export(stationary_distribution)
 export(subsets)
@@ -107,15 +110,6 @@ export(variable_name)
 export(vector_occurrence)
 importFrom(R6,R6Class)
 importFrom(Rcpp,compileAttributes)
-importFrom(SimMultiCorrData,
-  calc_theory,
-  rcorrvar,
-  valid_corr
-)
-importFrom(benchmarkme,
-  get_cpu,
-  get_ram
-)
 importFrom(checkmate,
   assert,
   assert_atomic_vector,
@@ -172,23 +166,7 @@ importFrom(cli,
   cli_warn,
   style_hyperlink
 )
-importFrom(cubature,hcubature)
-importFrom(dplyr,
-  arrange,
-  bind_rows,
-  filter
-)
-importFrom(future,
-  multisession,
-  plan
-)
-importFrom(future.apply,future_lapply)
-importFrom(glue,glue)
-importFrom(progressr,
-  handler_progress,
-  handlers,
-  progressor
-)
+importFrom(mvtnorm,GenzBretz)
 importFrom(stats,
   cor,
   dist,
@@ -196,11 +174,6 @@ importFrom(stats,
   rnorm,
   runif
 )
-importFrom(tibble,
-  as_tibble,
-  tibble
-)
-importFrom(tools,package_native_routine_registration_skeleton)
 importFrom(utils,
   combn,
   head,

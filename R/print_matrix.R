@@ -11,19 +11,26 @@
 #' The object to be printed.
 #'
 #' @param rowdots \[`integer(1)`\]\cr
-#' The row number which is replaced by \code{...}.
+#' The row number which is replaced by \code{...} (together with all following
+#' rows except for the last one). All rows are printed if this would hide only
+#' a single row.
 #'
 #' @param coldots \[`integer(1)`\]\cr
-#' The column number which is replaced by \code{...}.
+#' The column number which is replaced by \code{...} (together with all
+#' following columns except for the last one). All columns are printed if this
+#' would hide only a single column.
+#'
+#' If \code{x} is a vector, its elements from position \code{coldots} on are
+#' replaced by \code{...} (except for the last one).
 #'
 #' @param digits \[`integer(1)`\]\cr
 #' The number of printed decimal places if input \code{x} is \code{numeric}.
 #'
 #' @param label \[`character(1)`\]\cr
-#' A label for \code{x}. Only printed if \code{simplify = FALSE}.
+#' A label for \code{x}, which is printed in front.
 #'
 #' @param simplify \[`logical(1)`\]\cr
-#' Simplify the output?
+#' Print a matrix on a single line?
 #'
 #' @param details \[`logical(1)`\]\cr
 #' Print the type and dimension of \code{x}?
@@ -48,6 +55,10 @@ print_matrix <- function(
     x, rowdots = 4, coldots = 4, digits = 2, label = NULL, simplify = FALSE,
     details = !simplify
   ) {
+  input_check_response(
+    check = checkmate::check_atomic(x),
+    var_name = "x"
+  )
   checkmate::assert_int(rowdots, lower = 1)
   checkmate::assert_int(coldots, lower = 1)
   checkmate::assert_int(digits)
@@ -57,9 +68,6 @@ print_matrix <- function(
     label <- as.character(label)
     stopifnot(length(label) == 1)
   }
-  add_dots <- function(x, pos) {
-    if (length(x) > pos) c(x[seq_len(pos - 1)], "...", x[length(x)]) else x
-  }
   input <- x
   if (is.numeric(x)) x <- round(x, digits)
   if (!is.null(label)) cat(label, ": ")
@@ -67,10 +75,19 @@ print_matrix <- function(
     cat(x)
   } else if (!is.matrix(x)) {
     if (details) {
-      cat(typeof(x), "vector of length", length(x), "\n")
+      cat(typeof(input), "vector of length", length(x), "\n")
     }
-    cat(noquote(add_dots(x, coldots)))
+    if (length(x) > coldots) {
+      x <- c(x[seq_len(coldots - 1)], "...", x[length(x)])
+    }
+    cat(x)
   } else {
+    if (details) {
+      cat(
+        paste(dim(x), collapse = " x "), "matrix of",
+        paste0(typeof(input), "s"), "\n"
+      )
+    }
     row_labs <- if (is.null(rownames(x))) {
       paste0("[", seq_len(nrow(x)), ",]")
     } else {
@@ -81,81 +98,32 @@ print_matrix <- function(
     } else {
       colnames(x)
     }
-    coldots <- max(1, min(ncol(x) - 1, coldots))
-    rowdots <- max(1, min(nrow(x) - 1, rowdots))
-    if (coldots == 1 && rowdots == 1) {
-      if (nrow(x) <= 2 && ncol(x) <= 2) {
-        res <- x
-      } else {
-        res <- if (nrow(x) == 1) {
-          matrix(c("...", x[1, ncol(x)]), 1, 2)
-        } else if (ncol(x) == 1) {
-          matrix(c("...", x[nrow(x), 1]), 2, 1)
-        } else {
-          matrix(c("...", "...", "...", x[nrow(x), ncol(x)]), 2, 2)
-        }
-        row_labs <- add_dots(row_labs, 1)
-        col_labs <- add_dots(col_labs, 1)
-      }
-    } else {
-      x2 <- if (nrow(x) == 1) {
-        cbind(x[1, 1:coldots, drop = FALSE], x[1, ncol(x), drop = FALSE])
-      } else if (ncol(x) == 1) {
-        rbind(x[1:rowdots, 1, drop = FALSE], x[nrow(x), 1, drop = FALSE])
-      } else {
-        rbind(
-          cbind(
-            x[1:rowdots, 1:coldots, drop = FALSE],
-            x[1:rowdots, ncol(x), drop = FALSE]
-          ),
-          cbind(
-            x[nrow(x), 1:coldots, drop = FALSE],
-            x[nrow(x), ncol(x), drop = FALSE]
-          )
-        )
-      }
-      charx <- as.character(x2)
-      dim(charx) <- dim(x2)
-      if (nrow(x) <= rowdots + 1 && ncol(x) <= coldots + 1) {
-        res <- charx
-      } else if (nrow(x) > rowdots + 1 && ncol(x) <= coldots + 1) {
-        res <- rbind(
-          as.matrix(charx[seq_len(rowdots - 1), ]),
-          rep("...", ncol(charx)),
-          charx[nrow(charx), ]
-        )
-        row_labs <- add_dots(row_labs, pos = rowdots)
-      } else if (nrow(x) <= rowdots + 1 && ncol(x) > coldots + 1) {
-        res <- t(apply(charx, 1, add_dots, pos = coldots))
-        col_labs <- add_dots(col_labs, pos = coldots)
-      } else if (nrow(x) > rowdots + 1 && ncol(x) > coldots + 1) {
-        smallx <- t(apply(charx[seq_len(rowdots - 1), , drop = FALSE], 1,
-                          add_dots,
-                          pos = coldots
-        ))
-        res <- rbind(
-          smallx,
-          rep("...", ncol(smallx)),
-          add_dots(charx[nrow(charx), ], pos = coldots)
-        )
-        row_labs <- add_dots(row_labs, pos = rowdots)
-        col_labs <- add_dots(col_labs, pos = coldots)
-      }
+
+    ### rows and columns to print (NA marks the dots)
+    rows <- seq_len(nrow(x))
+    if (nrow(x) > rowdots + 1) {
+      rows <- c(seq_len(rowdots - 1), NA, nrow(x))
     }
-    if (details) {
-      cat(
-        paste(dim(x), collapse = " x "), "matrix of",
-        paste0(typeof(x), "s"), "\n"
-      )
+    cols <- seq_len(ncol(x))
+    if (ncol(x) > coldots + 1) {
+      cols <- c(seq_len(coldots - 1), NA, ncol(x))
+    }
+    row_labs <- row_labs[rows]
+    row_labs[is.na(rows)] <- "..."
+    col_labs <- col_labs[cols]
+    col_labs[is.na(cols)] <- "..."
+    res <- x
+    if (nrow(x) > 2 || ncol(x) > 2) {
+      res <- matrix(as.character(x), nrow(x), ncol(x))[rows, cols, drop = FALSE]
+      res[is.na(rows), ] <- "..."
+      res[, is.na(cols)] <- "..."
     }
     if (simplify) {
-      cat(paste("[", paste(apply(res, 1, paste, collapse = " "),
-                           collapse = "; "
-      ), "]"))
+      res <- apply(res, 1, paste, collapse = " ")
+      cat(paste("[", paste(res, collapse = "; "), "]"))
     } else {
-      prmatrix(res,
-               rowlab = row_labs, collab = col_labs, quote = FALSE,
-               right = TRUE
+      prmatrix(
+        res, rowlab = row_labs, collab = col_labs, quote = FALSE, right = TRUE
       )
     }
   }

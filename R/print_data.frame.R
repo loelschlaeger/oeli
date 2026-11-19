@@ -65,6 +65,7 @@ print_data.frame <- function(
   )
 
   ### printing
+  input <- x
   r <- nrow(x)
   c <- ncol(x)
   if (c == 0L) {
@@ -96,28 +97,25 @@ print_data.frame <- function(
       )
       colnames(m)[lc + 1L] <- hc_colname
     }
-    if (isFALSE(row.names)) {
-      dimnames(m)[[1L]] <- rep.int("", r)
-    }
+    rownames(m) <- if (row.names) rownames(input) else rep.int("", r)
     if (is.null(rows) || rows >= r) {
       print(m, quote = FALSE)
     } else {
       ur <- ceiling(rows / 2)
       br <- floor(rows / 2)
       hr <- r - (ur + br)
-      rowlab <- sprintf(paste0("%-", nchar(r), "s"), seq_len(r))
+      rowlab <- format(rownames(m))
       prmatrix(
-        utils::head(m, ur), quote = FALSE,
-        rowlab = if (isFALSE(row.names)) rep("", ur) else rowlab[seq_len(ur)]
+        utils::head(m, ur), quote = FALSE, rowlab = utils::head(rowlab, ur)
       )
       cat("\n"); cli::cli_text("<{hr} row{?s} hidden>\n")
       prmatrix(
-        utils::tail(m, br), quote = FALSE,
-        collab = sapply(sapply(colnames(m), nchar), function(x) strrep(" ", x))
+        utils::tail(m, br), quote = FALSE, rowlab = utils::tail(rowlab, br),
+        collab = strrep(" ", nchar(colnames(m)))
       )
     }
   }
-  invisible(x)
+  invisible(input)
 }
 
 

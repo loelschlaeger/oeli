@@ -8,19 +8,19 @@
 #' The functions with suffix `_cpp` perform no input checks, hence are faster.
 #'
 #' @param x \[`matrix()`\]\cr
-#' A covariance matrix of dimension `p`.
+#' A positive definite covariance matrix of dimension `p`.
 #'
 #' @param df \[`numeric(1)`\]\cr
 #' The degrees of freedom, at least `p`.
 #'
 #' @param scale \[`matrix()`\]\cr
-#' The scale covariance matrix of dimension `p`.
+#' The positive definite scale covariance matrix of dimension `p`.
 #'
 #' @param log \[`logical(1)`\]\cr
 #' Return the logarithm of the density value?
 #'
 #' @param inv \[`logical(1)`\]\cr
-#' Use this inverse Wishart distribution?
+#' Use the inverse Wishart distribution?
 #'
 #' @param n \[`integer(1)`\]\cr
 #' The number of requested samples.
@@ -59,8 +59,10 @@
 
 dwishart <- function(x, df, scale, log = FALSE, inv = FALSE) {
   input_check_response(check_covariance_matrix(x), "x")
+  input_check_response(check_positive_definite(x), "x")
   input_check_response(checkmate::check_number(df, lower = nrow(x)), "df")
   input_check_response(check_covariance_matrix(scale, dim = nrow(x)), "scale")
+  input_check_response(check_positive_definite(scale), "scale")
   input_check_response(checkmate::check_flag(log), "log")
   input_check_response(checkmate::check_flag(inv), "inv")
   dwishart_cpp(x, df, scale, log, inv)
@@ -72,8 +74,13 @@ dwishart <- function(x, df, scale, log = FALSE, inv = FALSE) {
 rwishart <- function(n = 1, df, scale, inv = FALSE) {
   input_check_response(checkmate::check_int(n, lower = 1), "n")
   input_check_response(check_covariance_matrix(scale), "scale")
+  input_check_response(check_positive_definite(scale), "scale")
   input_check_response(checkmate::check_number(df, lower = nrow(scale)), "df")
   input_check_response(checkmate::check_flag(inv), "inv")
   draws <- replicate(n, rwishart_cpp(df, scale, inv), simplify = FALSE)
-  if (n == 1) draws[[1]] else simplify2array(draws)
+  if (n == 1) {
+    draws[[1]]
+  } else {
+    array(unlist(draws), dim = c(nrow(scale), nrow(scale), n))
+  }
 }

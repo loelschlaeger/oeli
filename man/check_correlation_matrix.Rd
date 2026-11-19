@@ -26,7 +26,8 @@ Object to check.}
 The matrix dimension.}
 
 \item{tolerance}{[\code{numeric(1)}]\cr
-A non-negative tolerance value.}
+A non-negative tolerance value, which is used when checking for symmetry,
+for ones on the diagonal, and for non-negative eigenvalues.}
 
 \item{.var.name}{[\code{character(1)}]\cr
 Name of the checked object to print in assertions. Defaults to
@@ -40,15 +41,14 @@ Same as documented in \code{\link[checkmate]{check_matrix}}.
 }
 \description{
 These functions check whether the input fulfills the properties of a
-correlation matrix.
+correlation matrix, i.e., whether it is a square, symmetric, and positive
+semi-definite matrix with ones on the diagonal and values between -1 and 1.
 }
 \examples{
 M <- matrix(c(1,  0.9,  0.9, 0.9,  1,  -0.9, 0.9,  -0.9,  1), nrow = 3)
 check_correlation_matrix(M)
 test_correlation_matrix(M)
-\dontrun{
-assert_correlation_matrix(M)
-}
+try(assert_correlation_matrix(M))
 }
 \seealso{
 Other matrix helpers:

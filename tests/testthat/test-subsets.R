@@ -21,3 +21,9 @@ test_that("generating subsets works", {
     list("A", "B", "C", c("A", "B"), c("A", "C"), c("B", "C"), c("A", "B", "C"))
   )
 })
+
+test_that("generating subsets of a single number works", {
+  expect_equal(subsets(5), list(5))
+  expect_equal(subsets(3L), list(3L))
+  expect_equal(subsets(c(4, 2)), list(4, 2, c(4, 2)))
+})

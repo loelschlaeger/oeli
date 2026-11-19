@@ -21,16 +21,25 @@ Is \code{arg} allowed to have zero elements?}
 }
 \value{
 The un-abbreviated version of the exact or unique partial match if there is
-one. Otherwise, an error is signaled if \code{several.ok} is \code{FALSE}
-or \code{none.ok} is \code{FALSE}.
+one. Otherwise, an error is signaled. An error is also signaled if
+\code{arg} has more or fewer elements than allowed.
+
 When \code{several.ok} is \code{TRUE} and (at least) one element of
-\code{arg} has a match, all un-abbreviated versions of matches are returned.
+\code{arg} has a match, all un-abbreviated versions of matches are returned
+(elements without a match are dropped).
+
 When \code{none.ok} is \code{TRUE} and \code{arg} has zero elements,
 \code{character(0)} is returned.
 }
 \description{
 This function matches function arguments and is a modified version of
 \code{\link[base]{match.arg}}.
+}
+\examples{
+match_arg("med", c("mean", "median"))
+match_arg(c("mea", "med"), c("mean", "median"), several.ok = TRUE)
+match_arg(character(), c("mean", "median"), none.ok = TRUE)
+try(match_arg("mode", c("mean", "median")))
 }
 \seealso{
 Other package helpers:

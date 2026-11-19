@@ -173,7 +173,7 @@
     Code
       print_matrix(x = matrix(1:100, nrow = 1))
     Output
-      1 x 100 matrix of doubles 
+      1 x 100 matrix of integers 
            [,1] [,2] [,3] ... [,100]
       [1,]    1    2    3 ...    100
 
@@ -182,7 +182,7 @@
     Code
       print_matrix(x = matrix(1:100, nrow = 1), label = "single row matrix")
     Output
-      single row matrix : 1 x 100 matrix of doubles 
+      single row matrix : 1 x 100 matrix of integers 
            [,1] [,2] [,3] ... [,100]
       [1,]    1    2    3 ...    100
 
@@ -199,7 +199,7 @@
     Code
       print_matrix(x = matrix(1:100, nrow = 1), coldots = 1)
     Output
-      1 x 100 matrix of doubles 
+      1 x 100 matrix of integers 
            ... [,100]
       [1,] ...    100
 
@@ -208,7 +208,7 @@
     Code
       print_matrix(x = matrix(1:100, nrow = 1), rowdots = 1)
     Output
-      1 x 100 matrix of doubles 
+      1 x 100 matrix of integers 
            [,1] [,2] [,3] ... [,100]
       [1,]    1    2    3 ...    100
 
@@ -224,7 +224,7 @@
     Code
       print_matrix(x = matrix(1:100, ncol = 1))
     Output
-      100 x 1 matrix of doubles 
+      100 x 1 matrix of integers 
              [,1]
       [1,]      1
       [2,]      2
@@ -237,7 +237,7 @@
     Code
       print_matrix(x = matrix(1:100, ncol = 1), label = "single column matrix")
     Output
-      single column matrix : 100 x 1 matrix of doubles 
+      single column matrix : 100 x 1 matrix of integers 
              [,1]
       [1,]      1
       [2,]      2
@@ -262,7 +262,7 @@
     Code
       print_matrix(x = matrix(1:100, ncol = 1), coldots = 1)
     Output
-      100 x 1 matrix of doubles 
+      100 x 1 matrix of integers 
              [,1]
       [1,]      1
       [2,]      2
@@ -275,7 +275,7 @@
     Code
       print_matrix(x = matrix(1:100, ncol = 1), rowdots = 1)
     Output
-      100 x 1 matrix of doubles 
+      100 x 1 matrix of integers 
              [,1]
       ...     ...
       [100,]  100
@@ -315,4 +315,88 @@
       la 1 0 0
       le 0 1 0
       lu 0 0 1
+
+# matrix printing works if few rows or columns are shown
+
+    Code
+      print_matrix(x = matrix(1:12, nrow = 4), rowdots = 2)
+    Output
+      4 x 3 matrix of integers 
+           [,1] [,2] [,3]
+      [1,]    1    5    9
+      ...   ...  ...  ...
+      [4,]    4    8   12
+
+---
+
+    Code
+      print_matrix(x = matrix(1:12, nrow = 3), coldots = 2)
+    Output
+      3 x 4 matrix of integers 
+           [,1] ... [,4]
+      [1,]    1 ...   10
+      [2,]    2 ...   11
+      [3,]    3 ...   12
+
+---
+
+    Code
+      print_matrix(x = matrix(1:8, nrow = 4), rowdots = 1)
+    Output
+      4 x 2 matrix of integers 
+           [,1] [,2]
+      ...   ...  ...
+      [4,]    4    8
+
+---
+
+    Code
+      print_matrix(x = matrix(1:8, nrow = 2), coldots = 1)
+    Output
+      2 x 4 matrix of integers 
+           ... [,4]
+      [1,] ...    7
+      [2,] ...    8
+
+# matrix printing works without rows or columns
+
+    Code
+      print_matrix(x = matrix(numeric(), nrow = 0, ncol = 3))
+    Output
+      0 x 3 matrix of doubles 
+           [,1] [,2] [,3]
+
+---
+
+    Code
+      print_matrix(x = matrix(numeric(), nrow = 3, ncol = 0))
+    Output
+      3 x 0 matrix of doubles 
+          
+      [1,]
+      [2,]
+      [3,]
+
+---
+
+    Code
+      print_matrix(x = numeric())
+    Output
+      double vector of length 0 
+
+# matrix printing reports the type of the input
+
+    Code
+      print_matrix(x = 1:10)
+    Output
+      integer vector of length 10 
+      1 2 3 ... 10
+
+---
+
+    Code
+      print_matrix(x = c(1.234, 2, 3))
+    Output
+      double vector of length 3 
+      1.23 2 3
 

@@ -69,3 +69,9 @@ test_that("check for correlation matrix works", {
     "Assertion on 'matrix_with_inf' failed: Must not have infinite values."
   )
 })
+
+test_that("check for empty correlation matrix works", {
+  empty_matrix <- matrix(numeric(), nrow = 0, ncol = 0)
+  expect_true(check_correlation_matrix(empty_matrix))
+  expect_true(test_correlation_matrix(empty_matrix))
+})

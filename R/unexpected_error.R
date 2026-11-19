@@ -8,7 +8,8 @@
 #' An error message.
 #'
 #' @param issue_link \[`character(1)`\]\cr
-#' The URL to an issues site.
+#' The URL to the issues site of a GitHub repository (of the form
+#' \code{"https://github.com/<user>/<repository>/issues"}).
 #'
 #' @return
 #' No return value, but it throws an error.
@@ -16,6 +17,10 @@
 #' @keywords packaging
 #' @family package helpers
 #' @export
+#'
+#' @examples
+#' try(unexpected_error())
+#' try(unexpected_error(msg = "This case should not occur."))
 
 unexpected_error <- function(
     msg = "Oops, an unexpected error occurred.",
@@ -25,14 +30,10 @@ unexpected_error <- function(
     issue_link,
     pattern = "^https://github.com/[[:alnum:]._-]+/[[:alnum:]._-]+/issues$"
   )
+
+  link <- cli::style_hyperlink(issue_link, issue_link)
   cli::cli_abort(
-    c(
-      msg,
-      "i" = paste(
-        "Please submit an issue here:",
-        cli::style_hyperlink(issue_link, issue_link)
-      )
-    ),
+    c("{msg}", "i" = "Please submit an issue here: {link}"),
     call = NULL
   )
 }

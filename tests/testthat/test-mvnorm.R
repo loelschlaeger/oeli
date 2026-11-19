@@ -160,3 +160,50 @@ test_that("Multivariate normal with zero dimensions can be drawn", {
     matrix(exp(mean), nrow = n)
   )
 })
+
+test_that("Multivariate normal CDF can be approximated in higher dimensions", {
+  ### orthant probability is 1 / (p + 1) for a correlation of 0.5
+  for (p in 4:5) {
+    Sigma <- matrix(0.5, p, p) + diag(0.5, p)
+    expect_equal(
+      pmvnorm(x = rep(0, p), mean = 0, Sigma = Sigma, method = "genz"),
+      1 / (p + 1),
+      tolerance = 0.01
+    )
+    expect_equal(
+      pmvnorm_cpp(rep(0, p), rep(0, p), Sigma),
+      1 / (p + 1),
+      tolerance = 0.01
+    )
+  }
+  expect_equal(
+    pmixnorm(
+      x = rep(0, 4), mean = matrix(0, 4, 1), Sigma = matrix(diag(4), 16, 1),
+      proportions = 1
+    ),
+    0.5^4,
+    tolerance = 0.01
+  )
+
+  ### namespace of mvtnorm must be loaded
+  expect_true("mvtnorm" %in% names(getNamespaceImports("oeli")))
+})
+
+test_that("Singular covariance matrices are rejected", {
+  expect_error(
+    dmvnorm(x = 0, mean = 0, Sigma = 0),
+    "Input `Sigma` is bad: Must be positive definite"
+  )
+  expect_error(
+    dmvnorm(x = c(0, 0), mean = 0, Sigma = matrix(1, 2, 2)),
+    "Input `Sigma` is bad: Must be positive definite"
+  )
+  expect_error(
+    rmvnorm(mean = c(0, 0), Sigma = matrix(1, 2, 2)),
+    "Input `Sigma` is bad: Must be positive definite apart from"
+  )
+  expect_error(
+    rmvnorm(mean = c(0, 0, 0), Sigma = rbind(cbind(matrix(1, 2, 2), 0), 0)),
+    "Input `Sigma` is bad: Must be positive definite apart from"
+  )
+})

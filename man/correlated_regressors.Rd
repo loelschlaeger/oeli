@@ -28,14 +28,18 @@ following distributions are currently supported:
 \describe{
 \item{discrete distributions}{
 \itemize{
-\item Poisson: \code{list(type = "poisson", lambda = ...)}
-\item categorical: \code{list(type = "categorical", p = c(...))}
+\item Poisson: \code{list(type = "poisson", lambda = ...)} with a positive
+\code{lambda}
+\item categorical: \code{list(type = "categorical", p = c(...))} with a
+probability vector \code{p}
 }
 }
 \item{continuous distributions}{
 \itemize{
-\item normal: \code{list(type = "normal", mean = ..., sd = ...)}
-\item uniform: \code{list(type = "uniform", min = ..., max = ...)}
+\item normal: \code{list(type = "normal", mean = ..., sd = ...)} with a
+positive \code{sd}
+\item uniform: \code{list(type = "uniform", min = ..., max = ...)} with
+\code{min} smaller than \code{max}
 }
 }
 }}
@@ -55,7 +59,17 @@ A \code{data.frame} with \code{n} rows and \code{length(labels)} columns.
 This function simulates regressor values from various marginal distributions
 with custom correlations.
 }
+\details{
+Regressors with custom marginal distributions are simulated via the
+\code{{SimMultiCorrData}} package, which is only suggested by this package and
+hence needs to be installed in this case.
+
+In general, not every correlation is possible for given marginal
+distributions. A correlation outside the possible range is replaced by the
+closest possible value, in which case a warning is thrown.
+}
 \examples{
+\dontshow{if (requireNamespace("SimMultiCorrData", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 labels <- c("P", "C", "N1", "N2", "U")
 n <- 100
 marginals <- list(
@@ -76,9 +90,7 @@ data <- correlated_regressors(
   labels = labels, n = n, marginals = marginals, correlation = correlation
 )
 head(data)
-}
-\references{
-This function heavily depends on the \code{{SimMultiCorrData}} package.
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other simulation helpers:
@@ -89,7 +101,10 @@ Other simulation helpers:
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
 \code{\link[=gaussian_tv]{gaussian_tv()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{simulation}

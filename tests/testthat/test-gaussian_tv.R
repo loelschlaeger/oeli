@@ -1,4 +1,5 @@
 test_that("Gaussian total variation can be computed", {
+  skip_if_not_installed("cubature")
 
   ### identity
   m <- c(0, 0)
@@ -39,4 +40,43 @@ test_that("Gaussian total variation can be computed", {
     function(d) gaussian_tv(0, d, Sig1D, Sig1D, method = "auto"), numeric(1)
   )
   expect_true(all(diff(tvs) >= -1e-10))
+})
+
+test_that("Monte Carlo method works in one dimension", {
+  set.seed(1)
+  tv <- gaussian_tv(0, 1, 1, 2, method = "mc", n = 2000)
+  exact <- 0.5 * stats::integrate(
+    function(x) abs(stats::dnorm(x) - stats::dnorm(x, 1, sqrt(2))),
+    lower = -20, upper = 20
+  )$value
+  expect_equal(as.numeric(tv), exact, tolerance = 0.05)
+  expect_gt(attr(tv, "se"), 0)
+})
+
+test_that("input checks for Gaussian total variation work", {
+  expect_error(
+    gaussian_tv(0, 1, 0, 1),
+    "Input `Sigma1` is bad: Must be positive definite"
+  )
+  expect_error(
+    gaussian_tv(c(0, 0), c(1, 1), diag(2), matrix(1, 2, 2)),
+    "Input `Sigma2` is bad: Must be positive definite"
+  )
+  expect_error(
+    gaussian_tv(numeric(), numeric(), diag(2), diag(2)),
+    "Input `mean1` is bad"
+  )
+  expect_error(
+    gaussian_tv(0, 1, 1, 2, method = "mc", n = 1),
+    "Input `n` is bad"
+  )
+  skip_if_not_installed("cubature")
+  expect_error(
+    gaussian_tv(0, 1, 1, 2, method = "cubature", eps = 2),
+    "Input `eps` is bad"
+  )
+  expect_error(
+    gaussian_tv(0, 1, 1, 2, method = "cubature", eps = "a"),
+    "Input `eps` is bad"
+  )
 })

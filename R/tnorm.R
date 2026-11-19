@@ -6,8 +6,8 @@
 #'
 #' The function `rtnorm()` samples from a truncated normal distribution.
 #'
-#' The function `dttnorm()` and `rttnorm()` compute the density and sample from
-#' a two-sided truncated normal distribution, respectively.
+#' The functions `dttnorm()` and `rttnorm()` compute the density and sample
+#' from a two-sided truncated normal distribution, respectively.
 #'
 #' The functions with suffix `_cpp` perform no input checks, hence are faster.
 #'
@@ -20,16 +20,19 @@
 #' A quantile.
 #'
 #' @param mean \[`numeric(1)`\]\cr
-#' The mean.
+#' The mean (of the normal distribution before truncation).
 #'
 #' @param sd \[`numeric(1)`\]\cr
-#' The non-negative standard deviation.
+#' The non-negative standard deviation (of the normal distribution before
+#' truncation).
 #'
 #' @param point,lower,upper \[`numeric(1)`\]\cr
-#' The truncation point.
+#' The truncation point. Can be infinite as long as the truncation region is
+#' not empty.
 #'
 #' @param above \[`logical(1)`\]\cr
-#' Truncate from above? Else, from below.
+#' Truncate from above (i.e., restrict to values of at most `point`)? Else,
+#' from below (i.e., restrict to values of at least `point`).
 #'
 #' @param log \[`logical(1)`\]\cr
 #' For `dtnorm()` and `dttnorm()`, return the logarithm of the density value?
@@ -67,8 +70,14 @@ dtnorm <- function(x, mean, sd, point, above, log = FALSE) {
   input_check_response(checkmate::check_number(x), "x")
   input_check_response(checkmate::check_number(mean), "mean")
   input_check_response(checkmate::check_number(sd, lower = 0), "sd")
-  input_check_response(checkmate::check_number(point), "point")
   input_check_response(checkmate::check_flag(above), "above")
+  input_check_response(checkmate::check_number(point), "point")
+  input_check_response(
+    if (above && point == -Inf) "Must not be -Inf" else TRUE, "point"
+  )
+  input_check_response(
+    if (!above && point == Inf) "Must not be Inf" else TRUE, "point"
+  )
   input_check_response(checkmate::check_flag(log), "log")
   dtnorm_cpp(x, mean, sd, point, above, log)
 }
@@ -81,6 +90,9 @@ dttnorm <- function(x, mean, sd, lower, upper, log = FALSE) {
   input_check_response(checkmate::check_number(mean), "mean")
   input_check_response(checkmate::check_number(sd, lower = 0), "sd")
   input_check_response(checkmate::check_number(lower), "lower")
+  input_check_response(if (lower == Inf) "Must not be Inf" else TRUE, "lower")
+  input_check_response(checkmate::check_number(upper), "upper")
+  input_check_response(if (upper == -Inf) "Must not be -Inf" else TRUE, "upper")
   input_check_response(checkmate::check_number(upper, lower = lower), "upper")
   input_check_response(checkmate::check_flag(log), "log")
   dttnorm_cpp(x, mean, sd, lower, upper, log)
@@ -93,8 +105,14 @@ rtnorm <- function(n = 1, mean, sd, point, above, log = FALSE) {
   input_check_response(checkmate::check_int(n, lower = 1), "n")
   input_check_response(checkmate::check_number(mean), "mean")
   input_check_response(checkmate::check_number(sd, lower = 0), "sd")
-  input_check_response(checkmate::check_number(point), "point")
   input_check_response(checkmate::check_flag(above), "above")
+  input_check_response(checkmate::check_number(point), "point")
+  input_check_response(
+    if (above && point == -Inf) "Must not be -Inf" else TRUE, "point"
+  )
+  input_check_response(
+    if (!above && point == Inf) "Must not be Inf" else TRUE, "point"
+  )
   input_check_response(checkmate::check_flag(log), "log")
   vapply(seq_len(n), function(i) {
     rtnorm_cpp(mean, sd, point, above, log)
@@ -109,6 +127,9 @@ rttnorm <- function(n = 1, mean, sd, lower, upper, log = FALSE) {
   input_check_response(checkmate::check_number(mean), "mean")
   input_check_response(checkmate::check_number(sd, lower = 0), "sd")
   input_check_response(checkmate::check_number(lower), "lower")
+  input_check_response(if (lower == Inf) "Must not be Inf" else TRUE, "lower")
+  input_check_response(checkmate::check_number(upper), "upper")
+  input_check_response(if (upper == -Inf) "Must not be -Inf" else TRUE, "upper")
   input_check_response(checkmate::check_number(upper, lower = lower), "upper")
   input_check_response(checkmate::check_flag(log), "log")
   vapply(seq_len(n), function(i) {

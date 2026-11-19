@@ -126,9 +126,7 @@ These functions check whether the input is a numeric vector.
 x <- c(1, 2, "3")
 check_numeric_vector(x)
 test_numeric_vector(x)
-\dontrun{
-assert_numeric_vector(x)
-}
+try(assert_numeric_vector(x))
 }
 \seealso{
 Other vector helpers:

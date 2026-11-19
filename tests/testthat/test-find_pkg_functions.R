@@ -1,3 +1,5 @@
+skip_if_not_installed("tibble")
+
 test_that("R functions can be found in package source files", {
   pkg_dir <- file.path(tempdir(), "findpkgfunctions")
   unlink(pkg_dir, recursive = TRUE)

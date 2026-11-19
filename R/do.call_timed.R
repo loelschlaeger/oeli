@@ -21,14 +21,12 @@
 #' @usage do.call_timed(what, args, units = "secs")
 #'
 #' @examples
-#' \dontrun{
 #' what <- function(s) {
 #'   Sys.sleep(s)
 #'   return(s)
 #' }
-#' args <- list(s = 1)
+#' args <- list(s = 0.1)
 #' do.call_timed(what = what, args = args)
-#' }
 
 do.call_timed <- function(what, args, units = "secs") {
   start <- Sys.time()

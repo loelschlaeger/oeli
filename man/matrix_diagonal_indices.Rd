@@ -10,7 +10,7 @@ matrix_diagonal_indices(n, triangular = NULL)
 \item{n}{[\code{integer(1)}]\cr
 The matrix dimension.}
 
-\item{triangular}{[\code{NULL} or \code{character(1)}]\cr
+\item{triangular}{[\code{NULL} | \code{character(1)}]\cr
 If \code{NULL} (default), all elements of the matrix are considered. If
 \code{"lower"} (\code{"upper"}), only the lower- (upper-) triangular matrix
 is considered.}
@@ -19,7 +19,7 @@ is considered.}
 An \code{integer} \code{vector}.
 }
 \description{
-This function returns the indices of the diagonal elements of a quadratic
+This function returns the indices of the diagonal elements of a square
 matrix.
 }
 \examples{

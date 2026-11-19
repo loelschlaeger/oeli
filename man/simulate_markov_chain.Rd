@@ -19,7 +19,8 @@ A probability vector, the initial distribution.
 The stationary distribution is used by default.}
 }
 \value{
-A \code{numeric} vector of length \code{T} with states.
+A \code{numeric} vector of length \code{T} with the states, which are
+numbered from \code{1} to \code{nrow(Gamma)}.
 }
 \description{
 This function simulates a Markov chain.
@@ -38,7 +39,10 @@ Other simulation helpers:
 \code{\link[=dmvnorm_cpp]{dmvnorm_cpp()}},
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
-\code{\link[=gaussian_tv]{gaussian_tv()}}
+\code{\link[=gaussian_tv]{gaussian_tv()}},
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{simulation}

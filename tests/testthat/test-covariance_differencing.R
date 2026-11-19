@@ -40,3 +40,13 @@ test_that("matrix M works", {
     all(M(ranking = ranking, dim = dim) %*% x < 0)
   )
 })
+
+test_that("differencing works in edge cases", {
+  expect_error(
+    diff_cov(matrix(1)),
+    "Input `cov` is bad: Must have at least two rows and columns"
+  )
+  expect_equal(diff_cov(diag(2), ref = 2), matrix(2))
+  expect_equal(undiff_cov(matrix(2), ref = 2), matrix(c(2, 0, 0, 0), 2, 2))
+  expect_equal(undiff_cov(matrix(numeric(), 0, 0)), matrix(0))
+})

@@ -47,10 +47,14 @@ A quantile vector of length \code{p}, where \code{p} is the dimension.}
 The mean vectors for each component in columns.}
 
 \item{Sigma}{[\code{matrix(nrow = p^2, ncol = c)}]\cr
-The vectorized covariance matrices for each component in columns.}
+The vectorized covariance matrices for each component in columns.
+
+For \code{dmixnorm()}, they must be positive definite. For \code{rmixnorm()}, they
+must be positive definite or zero.}
 
 \item{proportions}{[\code{numeric(c)}]\cr
-The non-negative mixing proportions for each components.
+The non-negative mixing proportions for each component, of which at least
+one must be positive.
 
 If proportions do not sum to unity, they are rescaled to do so.}
 
@@ -90,13 +94,13 @@ a \code{matrix} of dimension \code{n} times \code{p} with samples as rows.
 }
 \description{
 The function \code{dmixnorm()} computes the density of a mixture of multivariate
-normal distribution.
+normal distributions.
 
 The function \code{pmixnorm()} computes the cumulative distribution function of a
-mixture of multivariate normal distribution.
+mixture of multivariate normal distributions.
 
 The function \code{rmixnorm()} samples from a mixture of multivariate normal
-distribution.
+distributions.
 
 The functions with suffix \verb{_cpp} perform no input checks, hence are faster.
 
@@ -138,7 +142,10 @@ Other simulation helpers:
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
 \code{\link[=gaussian_tv]{gaussian_tv()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{distribution}

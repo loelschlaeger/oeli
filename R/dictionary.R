@@ -9,10 +9,10 @@
 #' @param alias_name \[`NULL` | `character(1)`\]\cr
 #' Optionally the name for the alias variable.
 #'
-#' @param value_names \[`character(0)`\]\cr
+#' @param value_names \[`character()`\]\cr
 #' The names of the values connected to a key.
 #'
-#' @param value_assert \[`alist(1)`\]\cr
+#' @param value_assert \[`alist()`\]\cr
 #' For each element in \code{value_names}, \code{value_assert} *can* have an
 #' identically named element of the form \code{checkmate::assert*(...)}, where
 #' \code{...} can be any argument for the assertion function except for the
@@ -25,15 +25,15 @@
 #' @param keys_reserved \[`character()`\]\cr
 #' Names that must not be used as keys.
 #'
-#' @param alias_choices \[`NULL` or `character()`\]\cr
+#' @param alias_choices \[`NULL` | `character()`\]\cr
 #' Optionally possible values for the alias. Can also be \code{NULL}, then all
 #' alias values are allowed.
 #'
-#' @param dictionary_name \[`NULL` or `character()`\]\cr
+#' @param dictionary_name \[`NULL` | `character(1)`\]\cr
 #' Optionally the name for the dictionary.
 #'
 #' @param key \[`character(1)`\]\cr
-#' A value for the key variable \code{key_name}. Use the \code{$keys} method for
+#' A value for the key variable \code{key_name}. Use the \code{$keys} field for
 #' available keys.
 #'
 #' @keywords indexing
@@ -156,11 +156,14 @@ Dictionary <- R6::R6Class(
     #' Adding an element to the dictionary.
     #' @param ...
     #' Values for
-    #' - the key variable \code{key_name} (must be a single \code{character}),
+    #' - the key variable \code{key_name} (must be a single, non-empty
+    #'   \code{character}),
     #' - the alias variable \code{alias_name} (optionally, must then be a
     #'   \code{character} \code{vector}),
     #' - all the variables specified for \code{value_names} (if any, they must
     #'   comply to the \code{value_assert} checks).
+    #' @return
+    #' Invisibly the \code{Dictionary} object.
 
     add = function(...) {
       inputs <- list(...)
@@ -175,8 +178,13 @@ Dictionary <- R6::R6Class(
     #' One of the elements in \code{value_names}, selecting the required value.
     #' Can also be \code{NULL} (default) for all values connected to the
     #' \code{key}, returned as a \code{list}.
+    #' @return
+    #' The selected value, or a \code{list} of all values connected to the
+    #' \code{key}.
 
     get = function(key, value = NULL) {
+      checkmate::assert_string(key)
+      checkmate::assert_string(value, null.ok = TRUE)
       if (!private$.key_exists(key)) {
         stop("The key '", key, "' does not exist.", call. = FALSE)
       }
@@ -193,12 +201,15 @@ Dictionary <- R6::R6Class(
 
     #' @description
     #' Removing elements from the dictionary (and associated alias, if any).
+    #' @return
+    #' Invisibly the \code{Dictionary} object.
 
     remove = function(key) {
+      checkmate::assert_string(key)
       if (!private$.key_exists(key)) {
         warning("The key '", key, "' does not exist.", call. = FALSE)
       } else {
-        private$.storage <- within(private$.storage, rm(list = key))
+        private$.storage[[key]] <- NULL
         private$.remove_alias(key)
       }
       invisible(self)
@@ -206,11 +217,13 @@ Dictionary <- R6::R6Class(
 
     #' @description
     #' Printing details of the dictionary.
+    #' @return
+    #' Invisibly the \code{Dictionary} object.
 
     print = function() {
       cat("<Dictionary>", private$.dictionary_name, "\n")
       if (length(self$keys) == 0) {
-        cat("No elements contained.")
+        cat("No elements contained.\n")
       } else {
         cat("Keys: \n")
         cat(paste("-", self$keys), sep = "\n")
@@ -224,7 +237,7 @@ Dictionary <- R6::R6Class(
     #' Available keys.
     keys = function(value) {
       if (missing(value)) {
-        names(private$.storage)
+        as.character(names(private$.storage))
       } else {
         stop("read only")
       }
@@ -262,12 +275,18 @@ Dictionary <- R6::R6Class(
         must.include = input_names_required,
         subset.of = c(input_names_required, private$.alias_name)
       )
-      checkmate::assert_string(inputs[[private$.key_name]])
-      if (private$.alias_activated && !is.null(private$.alias_choices)) {
-        checkmate::assert_subset(
+      checkmate::assert_string(inputs[[private$.key_name]], min.chars = 1)
+      if (private$.alias_activated) {
+        checkmate::assert_character(
           inputs[[private$.alias_name]],
-          choices = private$.alias_choices
+          any.missing = FALSE, min.chars = 1, null.ok = TRUE
         )
+        if (!is.null(private$.alias_choices)) {
+          checkmate::assert_subset(
+            inputs[[private$.alias_name]],
+            choices = private$.alias_choices
+          )
+        }
       }
       if (inputs[[private$.key_name]] %in% private$.keys_reserved) {
         stop(

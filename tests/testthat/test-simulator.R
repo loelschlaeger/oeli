@@ -1,3 +1,9 @@
+skip_if_not_installed("dplyr")
+skip_if_not_installed("future.apply")
+skip_if_not_installed("glue")
+skip_if_not_installed("progressr")
+skip_if_not_installed("tibble")
+
 test_that("simulation works", {
   f <- function() rnorm(1, sd = 0.1)
   sim <- Simulator$new(verbose = FALSE)
@@ -94,4 +100,38 @@ test_that("backup works", {
   sim_restored <- Simulator$new(use_backup = path)
   expect_error(sim_restored$define(), "Definition already provided.")
   expect_identical(sim, sim_restored)
+})
+
+test_that("simulation must be defined before it is run", {
+  sim <- Simulator$new(verbose = FALSE)
+  expect_error(sim$go(runs = 1), "No definition provided yet")
+  checkmate::expect_tibble(sim$cases, nrows = 0, ncols = 4)
+})
+
+test_that("reserved argument names are rejected", {
+  sim <- Simulator$new(verbose = FALSE)
+  expect_error(
+    sim$define(f = function(.case) .case, .case = list(1)),
+    "Input `...` is bad: Either:"
+  )
+})
+
+test_that("verbose can be set when restoring from backup", {
+  h <- function(x) x
+  sim <- Simulator$new(verbose = FALSE)
+  sim$define(f = h, x = list(1))
+  path <- tempfile("backup")
+  on.exit(unlink(path, recursive = TRUE), add = TRUE)
+  expect_silent(sim$go(runs = 1, backup = TRUE, path = path))
+  expect_message(
+    sim_restored <- Simulator$new(use_backup = path, verbose = TRUE),
+    "and 1 case from backup"
+  )
+  suppressMessages(
+    expect_message(
+      sim_restored$go(runs = 1),
+      "Started simulation with 1 case..."
+    )
+  )
+  expect_silent(Simulator$new(use_backup = path, verbose = FALSE))
 })

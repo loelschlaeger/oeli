@@ -18,7 +18,8 @@ Include functions found by scanning \code{.R} source files?}
 }
 \value{
 A \code{tibble} with one row per found R function and columns \code{name},
-\code{title}, \code{exported}, and \code{signature}.
+\code{title}, \code{exported}, and \code{signature}. The \code{{tibble}} package needs to be
+installed.
 }
 \description{
 This function lists R functions found in an R package. It can inspect the
@@ -33,7 +34,10 @@ internal functions.
 
 \code{include_source = TRUE} scans the package source files under \verb{R/}. This is
 useful when \code{pkg} points to a package source directory, for example while
-developing a package before it is installed. If both options are \code{TRUE}, the
+developing a package before it is installed. The scan finds all functions
+that are assigned to a name, which includes functions that are defined
+inside of other functions and named function arguments (e.g., the methods
+in the definition of an R6 class). If both options are \code{TRUE}, the
 result is combined and duplicate function names are removed.
 
 The \code{title} column is read from Rd documentation aliases. It is \code{NA} when no

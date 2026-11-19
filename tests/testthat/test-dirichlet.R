@@ -33,3 +33,26 @@ test_that("Dirichlet can be drawn", {
     ncols = 1, nrows = 5
   )
 })
+
+test_that("input checks for Dirichlet concentration work", {
+  expect_error(
+    rdirichlet(concentration = c(0, 0)),
+    "Input `concentration` is bad: Must be positive"
+  )
+  expect_error(
+    rdirichlet(concentration = c(1, Inf)),
+    "Input `concentration` is bad: Must be finite"
+  )
+  expect_error(
+    rdirichlet(concentration = numeric()),
+    "Input `concentration` is bad"
+  )
+  expect_error(
+    ddirichlet(x = c(0.5, 0.5), concentration = c(0, 1)),
+    "Input `concentration` is bad: Must be positive"
+  )
+  expect_error(
+    ddirichlet(x = c(0.5, 0.5), concentration = 1:3),
+    "Input `concentration` is bad: Must have length 2"
+  )
+})

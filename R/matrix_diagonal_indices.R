@@ -1,13 +1,13 @@
 #' Get indices of matrix diagonal
 #'
 #' @description
-#' This function returns the indices of the diagonal elements of a quadratic
+#' This function returns the indices of the diagonal elements of a square
 #' matrix.
 #'
 #' @param n \[`integer(1)`\]\cr
 #' The matrix dimension.
 #'
-#' @param triangular \[`NULL` or `character(1)`\]\cr
+#' @param triangular \[`NULL` | `character(1)`\]\cr
 #' If \code{NULL} (default), all elements of the matrix are considered. If
 #' \code{"lower"} (\code{"upper"}), only the lower- (upper-) triangular matrix
 #' is considered.

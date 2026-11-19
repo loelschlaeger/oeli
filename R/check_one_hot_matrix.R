@@ -5,8 +5,11 @@
 #' `numeric` matrix where each row contains exactly one entry equal to `1` and
 #' all other entries equal to `0`.
 #'
-#' @inheritParams check_covariance_matrix
 #' @inheritParams checkmate::check_matrix
+#'
+#' @param tolerance \[`numeric(1)`\]\cr
+#' A non-negative tolerance value, which is used when checking whether the
+#' entries are equal to `0` or `1`.
 #'
 #' @return
 #' Same as documented in \code{\link[checkmate]{check_matrix}}.
@@ -24,9 +27,7 @@
 #'
 #' check_one_hot_matrix(x)
 #' test_one_hot_matrix(x)
-#' \dontrun{
-#' assert_one_hot_matrix(x)
-#' }
+#' try(assert_one_hot_matrix(x))
 
 check_one_hot_matrix <- function(
     x, nrows = NULL, ncols = NULL, tolerance = sqrt(.Machine$double.eps)

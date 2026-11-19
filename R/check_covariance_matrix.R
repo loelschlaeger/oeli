@@ -2,7 +2,8 @@
 #'
 #' @description
 #' These functions check whether the input fulfills the properties of a
-#' covariance matrix.
+#' covariance matrix, i.e., whether it is a square, symmetric, and positive
+#' semi-definite matrix of finite numbers.
 #'
 #' @inheritParams checkmate::check_matrix
 #'
@@ -10,7 +11,8 @@
 #' The matrix dimension.
 #'
 #' @param tolerance \[`numeric(1)`\]\cr
-#' A non-negative tolerance value.
+#' A non-negative tolerance value, which is used when checking for symmetry
+#' and for non-negative eigenvalues.
 #'
 #' @return
 #' Same as documented in \code{\link[checkmate]{check_matrix}}.
@@ -23,9 +25,7 @@
 #' M <- matrix(c(1, 2, 3, 2, 1, 2, 3, 2, 1), nrow = 3)
 #' check_covariance_matrix(M)
 #' test_covariance_matrix(M)
-#' \dontrun{
-#' assert_covariance_matrix(M)
-#' }
+#' try(assert_covariance_matrix(M))
 
 check_covariance_matrix <- function(
     x, dim = NULL, tolerance = sqrt(.Machine$double.eps)
@@ -50,7 +50,10 @@ check_covariance_matrix <- function(
   if (any(abs(x - t(x)) > tolerance)) {
     return("Must be symmetric")
   }
-  if (any(eigen(x, symmetric = TRUE, only.values = TRUE)$values < -tolerance)) {
+  if (
+    nrow(x) > 0 &&
+      any(eigen(x, symmetric = TRUE, only.values = TRUE)$values < -tolerance)
+  ) {
     return("Must have positive eigenvalues only")
   }
   if (!is.null(dim)) {
@@ -80,3 +83,14 @@ assert_covariance_matrix <- checkmate::makeAssertionFunction(
 test_covariance_matrix <- checkmate::makeTestFunction(
   check_covariance_matrix
 )
+
+#' @keywords internal
+#' @noRd
+
+check_positive_definite <- function(x) {
+  decomposition <- tryCatch(chol(x), error = function(e) NULL)
+  if (is.null(decomposition)) {
+    return("Must be positive definite")
+  }
+  return(TRUE)
+}

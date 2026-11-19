@@ -16,3 +16,7 @@ test_that("mapping indices works", {
     c(1L, 2L, 3L, 7L, 8L, 9L, 13L, 14L, 15L)
   )
 })
+
+test_that("mapped indices have no names", {
+  expect_identical(map_indices(c(a = 2, b = 1), 2), c(3L, 4L, 1L, 2L))
+})

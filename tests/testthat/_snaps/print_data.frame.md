@@ -107,3 +107,35 @@
     Message
       < data.frame with 1 column and 0 rows >
 
+# row names are printed if rows are hidden
+
+    Code
+      print_data.frame(x, rows = 4)
+    Output
+             value
+      first  1    
+      second 2    
+      
+    Message
+      <2 rows hidden>
+    Output
+                  
+      fifth  5    
+      sixth  6    
+
+---
+
+    Code
+      print_data.frame(x, rows = 4, row.names = FALSE)
+    Output
+       value
+       1    
+       2    
+      
+    Message
+      <2 rows hidden>
+    Output
+            
+       5    
+       6    
+

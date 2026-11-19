@@ -13,7 +13,10 @@
 #'
 #' `include_source = TRUE` scans the package source files under `R/`. This is
 #' useful when `pkg` points to a package source directory, for example while
-#' developing a package before it is installed. If both options are `TRUE`, the
+#' developing a package before it is installed. The scan finds all functions
+#' that are assigned to a name, which includes functions that are defined
+#' inside of other functions and named function arguments (e.g., the methods
+#' in the definition of an R6 class). If both options are `TRUE`, the
 #' result is combined and duplicate function names are removed.
 #'
 #' The `title` column is read from Rd documentation aliases. It is `NA` when no
@@ -30,7 +33,8 @@
 #'
 #' @return
 #' A `tibble` with one row per found R function and columns `name`,
-#' `title`, `exported`, and `signature`.
+#' `title`, `exported`, and `signature`. The `{tibble}` package needs to be
+#' installed.
 #'
 #' @keywords packaging
 #' @family package helpers
@@ -48,6 +52,7 @@ find_pkg_functions <- function(
     include_source = TRUE
   ) {
 
+  require_packages("tibble", "The function `find_pkg_functions()`")
   input_check_response(
     check = checkmate::check_string(pkg, min.chars = 1),
     var_name = "pkg"

@@ -4,8 +4,6 @@
 "_PACKAGE"
 
 ## usethis namespace: start
-#' @importFrom benchmarkme get_cpu
-#' @importFrom benchmarkme get_ram
 #' @importFrom checkmate assert
 #' @importFrom checkmate assert_atomic_vector
 #' @importFrom checkmate assert_character
@@ -58,32 +56,35 @@
 #' @importFrom cli cli_text
 #' @importFrom cli cli_warn
 #' @importFrom cli style_hyperlink
-#' @importFrom cubature hcubature
-#' @importFrom dplyr arrange
-#' @importFrom dplyr bind_rows
-#' @importFrom dplyr filter
-#' @importFrom future multisession
-#' @importFrom future plan
-#' @importFrom future.apply future_lapply
-#' @importFrom glue glue
-#' @importFrom progressr handler_progress
-#' @importFrom progressr handlers
-#' @importFrom progressr progressor
+#' @importFrom mvtnorm GenzBretz
 #' @importFrom R6 R6Class
 #' @importFrom Rcpp compileAttributes
-#' @importFrom SimMultiCorrData calc_theory
-#' @importFrom SimMultiCorrData rcorrvar
-#' @importFrom SimMultiCorrData valid_corr
 #' @importFrom stats cor
 #' @importFrom stats dist
 #' @importFrom stats dnorm
 #' @importFrom stats rnorm
 #' @importFrom stats runif
-#' @importFrom tibble as_tibble
-#' @importFrom tibble tibble
-#' @importFrom tools package_native_routine_registration_skeleton
 #' @importFrom utils combn
 #' @importFrom utils head
 #' @importFrom utils tail
 ## usethis namespace: end
 NULL
+
+#' @keywords internal
+#' @noRd
+
+require_packages <- function(packages, what) {
+  installed <- vapply(packages, requireNamespace, logical(1), quietly = TRUE)
+  if (!all(installed)) {
+    not_installed <- packages[!installed]
+    cli::cli_abort(
+      c(
+        "{what} needs the package{cli::qty(not_installed)}{?s}
+        {.pkg {not_installed}}.",
+        "i" = "Please install {cli::qty(not_installed)}{?it/them} first."
+      ),
+      call = NULL
+    )
+  }
+  invisible(TRUE)
+}

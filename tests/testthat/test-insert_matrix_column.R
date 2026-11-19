@@ -46,3 +46,18 @@ test_that("insert matrix column trivial case works", {
     structure(logical(0), dim = c(0L, 0L))
   )
 })
+
+test_that("insert matrix column works in edge cases", {
+  expect_error(
+    insert_matrix_column(diag(2), 1, NA),
+    "Assertion on 'p' failed"
+  )
+  expect_silent(
+    out <- insert_matrix_column(matrix(numeric(), nrow = 0, ncol = 2), 5, 1)
+  )
+  expect_identical(dim(out), c(0L, 3L))
+  expect_equal(
+    insert_matrix_column(matrix(numeric(), nrow = 2, ncol = 0), 5, 0),
+    matrix(5, nrow = 2, ncol = 1)
+  )
+})

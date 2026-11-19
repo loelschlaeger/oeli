@@ -11,7 +11,7 @@ map_indices(indices, n)
 An index vector, where each element specifies a group to be mapped from the
 sequence.}
 
-\item{n}{[\code{integer}]\cr
+\item{n}{[\code{integer(1)}]\cr
 The size of each group of consecutive indices.}
 }
 \value{

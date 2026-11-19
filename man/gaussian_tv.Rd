@@ -20,7 +20,10 @@ gaussian_tv(
 The mean vectors.}
 
 \item{Sigma1, Sigma2}{[\code{matrix(nrow = p, ncol = p)}]\cr
-The covariance matrices.}
+The positive definite covariance matrices.
+
+If \code{p = 1}, they can also be single \code{numeric} values for convenience. Note
+that they are variances in this case.}
 
 \item{method}{[\code{character(1)}]\cr
 Computation method. One of:
@@ -30,19 +33,22 @@ use \code{"cubature"} for \eqn{p \le 2} and \code{"mc"} for higher dimensions.
 \item \code{"mc"}: estimate via Monte Carlo importance sampling from the mixture
 \eqn{0.5 (f_1 + f_2)}.
 \item \code{"cubature"}: compute overlap via adaptive cubature integration over a
-bounding box, then convert to TV. Exact but slow for \eqn{p \ge 2}.
+bounding box, then convert to TV. Accurate but slow in higher dimensions.
+Requires the \code{{cubature}} package to be installed.
 }}
 
 \item{n}{[\code{integer(1)}]\cr
-Number of Monte Carlo samples to draw.}
+Only relevant for the Monte Carlo method. The number of samples to draw, at
+least \code{2}.}
 
 \item{tol_equal}{[\code{numeric(1)}]\cr
 Numerical tolerance used to decide whether \code{Sigma1} and \code{Sigma2} are
 considered equal (enabling the closed-form formula in \code{"auto"} mode).}
 
 \item{eps}{[\code{numeric(1)}]\cr
-Only used when \code{method = "cubature"}. Specifies the total probability mass
-allowed to lie outside the integration hyper-rectangle across all dimensions.
+Only relevant for the cubature method. A number between \code{0} and \code{1} that
+specifies the total probability mass allowed to lie outside the integration
+hyper-rectangle across all dimensions.
 This determines the numerical integration bounds: the function chooses limits
 so that the probability of a point from either Gaussian falling outside the
 box is at most \code{eps}. The bound is split evenly across dimensions via a union
@@ -53,6 +59,9 @@ accurate).}
 }
 \value{
 The total variation in [0, 1].
+
+For the Monte Carlo method, the output is an estimate, which has the
+attribute \code{"se"} with its standard error.
 }
 \description{
 Computes the total variation (TV) between two multivariate Gaussian
@@ -83,7 +92,10 @@ Other simulation helpers:
 \code{\link[=dmvnorm_cpp]{dmvnorm_cpp()}},
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{distribution}

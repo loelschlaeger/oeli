@@ -44,7 +44,8 @@ print(package_logo("my_package", brackets = TRUE))
 \itemize{
 \item This function builds upon \code{\link[hexSticker]{sticker}} and requires
 the packages \pkg{ggplot2} and \pkg{hexSticker} to be installed.
-\item Use \code{\link[usethis]{use_logo}} to set up the logo for a package.
+\item Use \code{use_logo()} from the \code{{usethis}} package to set up the logo for a
+package.
 }
 }
 \seealso{

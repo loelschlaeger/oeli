@@ -167,3 +167,45 @@ test_that("Mixture normal draws can be generated", {
   m_emp2 <- colMeans(samp2)
   expect_lt(max(abs(m_emp - m_emp2)), 0.1)
 })
+
+test_that("Input checks for mixture normal work", {
+  x <- c(0, 0)
+  mean <- matrix(c(-1, -1, 0, 0), ncol = 2)
+  Sigma <- matrix(c(diag(2), diag(2)), ncol = 2)
+
+  ### proportions are all zero
+  expect_error(
+    dmixnorm(x = x, mean = mean, Sigma = Sigma, proportions = c(0, 0)),
+    "Input `proportions` is bad: Must have at least one positive element"
+  )
+  expect_error(
+    pmixnorm(x = x, mean = mean, Sigma = Sigma, proportions = c(0, 0)),
+    "Input `proportions` is bad: Must have at least one positive element"
+  )
+  expect_error(
+    rmixnorm(mean = mean, Sigma = Sigma, proportions = c(0, 0)),
+    "Input `proportions` is bad: Must have at least one positive element"
+  )
+  expect_equal(
+    dmixnorm(x = x, mean = mean, Sigma = Sigma, proportions = c(1, 0)),
+    dmvnorm(x = x, mean = mean[, 1], Sigma = diag(2))
+  )
+
+  ### singular covariance matrix
+  Sigma_singular <- matrix(c(diag(2), matrix(1, 2, 2)), ncol = 2)
+  expect_error(
+    dmixnorm(x = x, mean = mean, Sigma = Sigma_singular, proportions = c(1, 1)),
+    "Must be positive definite"
+  )
+  expect_error(
+    rmixnorm(mean = mean, Sigma = Sigma_singular, proportions = c(1, 1)),
+    "Must be positive definite"
+  )
+
+  ### component without variance
+  Sigma_zero <- matrix(0, nrow = 4, ncol = 2)
+  expect_equal(
+    rmixnorm(mean = mean, Sigma = Sigma_zero, proportions = c(1, 0)),
+    c(-1, -1)
+  )
+})

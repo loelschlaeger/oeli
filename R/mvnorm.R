@@ -42,13 +42,16 @@
 #' @param Sigma \[`matrix()`\]\cr
 #' The covariance matrix of dimension `p`.
 #'
+#' For `dmvnorm()`, it must be positive definite.
+#'
 #' For `rmvnorm()`, arbitrary dimensions (i.e., full rows and corresponding
-#' columns) of `Sigma` can be `0`.
+#' columns) of `Sigma` can be `0`, and the remaining dimensions must be
+#' positive definite.
 #'
 #' For the functions without suffix `_cpp` and if `p = 1`, it can also be a
-#' single `numeric` for convenience. Note that `Sigma` is this case is a
+#' single `numeric` for convenience. Note that `Sigma` in this case is a
 #' variance, which is a different format than in `stats::dnorm()` or
-#' `stats::rnorm`, which require a standard deviation.
+#' `stats::rnorm()`, which require a standard deviation.
 #'
 #' @param log \[`logical(1)`\]\cr
 #' For `dmvnorm()`, return the logarithm of the density value?
@@ -128,6 +131,10 @@ dmvnorm <- function(x, mean, Sigma, log = FALSE) {
   }
   input_check_response(
     check = check_covariance_matrix(Sigma, dim = dim),
+    var_name = "Sigma"
+  )
+  input_check_response(
+    check = check_positive_definite(Sigma),
     var_name = "Sigma"
   )
   input_check_response(
@@ -222,7 +229,7 @@ rmvnorm <- function(n = 1, mean, Sigma, log = FALSE) {
     apply(Sigma, 2, function(col) all(col == 0))
   )
   if (length(zero_dims) == dim) {
-    ### the case where Sigma = 0 is handeled in rmvnorm_cpp
+    ### the case where Sigma = 0 is handled in rmvnorm_cpp
     zero_dims <- integer()
   }
   if (length(zero_dims) > 0) {
@@ -234,6 +241,16 @@ rmvnorm <- function(n = 1, mean, Sigma, log = FALSE) {
     check = check_covariance_matrix(Sigma),
     var_name = "Sigma"
   )
+  if (any(Sigma != 0)) {
+    input_check_response(
+      check = if (isTRUE(check_positive_definite(Sigma))) {
+        TRUE
+      } else {
+        "Must be positive definite apart from rows and columns of zeros"
+      },
+      var_name = "Sigma"
+    )
+  }
 
   ### sample
   sample <- replicate(n = n, rmvnorm_cpp(mean, Sigma, log), simplify = TRUE)

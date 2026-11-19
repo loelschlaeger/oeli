@@ -15,7 +15,8 @@
 #' The stationary distribution is used by default.
 #'
 #' @return
-#' A \code{numeric} vector of length \code{T} with states.
+#' A \code{numeric} vector of length \code{T} with the states, which are
+#' numbered from \code{1} to \code{nrow(Gamma)}.
 #'
 #' @keywords simulation
 #' @family simulation helpers

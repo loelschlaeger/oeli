@@ -2,13 +2,13 @@
 #'
 #' @description
 #' The function `dmixnorm()` computes the density of a mixture of multivariate
-#' normal distribution.
+#' normal distributions.
 #'
 #' The function `pmixnorm()` computes the cumulative distribution function of a
-#' mixture of multivariate normal distribution.
+#' mixture of multivariate normal distributions.
 #'
 #' The function `rmixnorm()` samples from a mixture of multivariate normal
-#' distribution.
+#' distributions.
 #'
 #' The functions with suffix `_cpp` perform no input checks, hence are faster.
 #'
@@ -27,8 +27,12 @@
 #' @param Sigma \[`matrix(nrow = p^2, ncol = c)`\]\cr
 #' The vectorized covariance matrices for each component in columns.
 #'
+#' For `dmixnorm()`, they must be positive definite. For `rmixnorm()`, they
+#' must be positive definite or zero.
+#'
 #' @param proportions \[`numeric(c)`\]\cr
-#' The non-negative mixing proportions for each components.
+#' The non-negative mixing proportions for each component, of which at least
+#' one must be positive.
 #'
 #' If proportions do not sum to unity, they are rescaled to do so.
 #'
@@ -97,10 +101,13 @@ dmixnorm <- function(x, mean, Sigma, proportions, log = FALSE) {
     var_name = "Sigma"
   )
   for (c in seq_len(ncomp)) {
+    Sigma_c <- matrix(Sigma[, c], nrow = dim, ncol = dim)
     input_check_response(
-      check = check_covariance_matrix(
-        matrix(Sigma[, c], nrow = dim, ncol = dim), dim = dim
-      ),
+      check = check_covariance_matrix(Sigma_c, dim = dim),
+      var_name = paste0("matrix(Sigma[, ", c, "], nrow = dim, ncol = dim)")
+    )
+    input_check_response(
+      check = check_positive_definite(Sigma_c),
       var_name = paste0("matrix(Sigma[, ", c, "], nrow = dim, ncol = dim)")
     )
   }
@@ -108,6 +115,14 @@ dmixnorm <- function(x, mean, Sigma, proportions, log = FALSE) {
     check = check_numeric_vector(
       proportions, lower = 0, finite = TRUE, any.missing = FALSE, len = ncomp
     ),
+    var_name = "proportions"
+  )
+  input_check_response(
+    check = if (all(proportions == 0)) {
+      "Must have at least one positive element"
+    } else {
+      TRUE
+    },
     var_name = "proportions"
   )
   input_check_response(
@@ -157,6 +172,14 @@ pmixnorm <- function(
     var_name = "proportions"
   )
   input_check_response(
+    check = if (all(proportions == 0)) {
+      "Must have at least one positive element"
+    } else {
+      TRUE
+    },
+    var_name = "proportions"
+  )
+  input_check_response(
     check = checkmate::check_number(abseps, lower = 0, finite = TRUE),
     var_name = "abseps"
   )
@@ -203,17 +226,30 @@ rmixnorm <- function(n = 1, mean, Sigma, proportions, log = FALSE) {
     var_name = "Sigma"
   )
   for (c in seq_len(ncomp)) {
+    Sigma_c <- matrix(Sigma[, c], nrow = dim, ncol = dim)
     input_check_response(
-      check = check_covariance_matrix(
-        matrix(Sigma[, c], nrow = dim, ncol = dim), dim = dim
-      ),
+      check = check_covariance_matrix(Sigma_c, dim = dim),
       var_name = paste0("matrix(Sigma[, ", c, "], nrow = dim, ncol = dim)")
     )
+    if (any(Sigma_c != 0)) {
+      input_check_response(
+        check = check_positive_definite(Sigma_c),
+        var_name = paste0("matrix(Sigma[, ", c, "], nrow = dim, ncol = dim)")
+      )
+    }
   }
   input_check_response(
     check = check_numeric_vector(
       proportions, lower = 0, finite = TRUE, any.missing = FALSE, len = ncomp
     ),
+    var_name = "proportions"
+  )
+  input_check_response(
+    check = if (all(proportions == 0)) {
+      "Must have at least one positive element"
+    } else {
+      TRUE
+    },
     var_name = "proportions"
   )
   input_check_response(

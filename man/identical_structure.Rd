@@ -15,17 +15,23 @@ Either \code{TRUE} if \code{x} and \code{y} have the same structure, and
 \code{FALSE}, else.
 }
 \description{
-This function determines whether two objects have the same structure,
+This function determines whether two objects have the same structure, where
 \itemize{
-\item which includes the \code{\link[base]{mode}}, \code{\link[base]{class}} and
-dimension
-\item but does \emph{not} include concrete values or attributes.
+\item two lists have the same structure if they have the same length and their
+elements (compared in order and recursively) have the same
+\code{\link[base]{mode}} and length,
+\item and two other objects have the same structure if they have the same
+\code{\link[base]{class}} and the same dimension (or the same length, if
+they have no dimension).
 }
+
+Note that concrete values, names, and other attributes are \emph{not} compared.
 }
 \examples{
 identical_structure(integer(1), 1L)
 identical_structure(diag(2), matrix(rnorm(4), 2, 2))
 identical_structure(diag(2), data.frame(diag(2)))
+identical_structure(list(1, "a"), list(2, "b"))
 }
 \references{
 Inspired by \url{https://stackoverflow.com/a/45548885/15157768}.

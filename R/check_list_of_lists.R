@@ -1,7 +1,7 @@
 #' Check list of lists
 #'
 #' @description
-#' These functions check whether the input is a list that contains list
+#' These functions check whether the input is a list that contains only list
 #' elements.
 #'
 #' @inheritParams checkmate::check_list
@@ -17,9 +17,7 @@
 #' L <- list(list(1), list(2), 3)
 #' check_list_of_lists(L)
 #' test_list_of_lists(L)
-#' \dontrun{
-#' assert_list_of_lists(L)
-#' }
+#' try(assert_list_of_lists(L))
 
 check_list_of_lists <- function(x, len = NULL) {
   res <- checkmate::check_list(x, len = len)

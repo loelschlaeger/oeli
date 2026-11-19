@@ -11,7 +11,7 @@ timed(expression, seconds = Inf, on_time_out = "silent")
 An R expression to be evaluated.}
 
 \item{seconds}{[\code{numeric(1)}]\cr
-The number of seconds.}
+The number of seconds. Can be \code{0} or \code{Inf} for no time limit.}
 
 \item{on_time_out}{[\code{character(1)}]\cr
 Defines what action to take if the evaluation time exceeded, either:
@@ -23,7 +23,8 @@ Defines what action to take if the evaluation time exceeded, either:
 }
 \value{
 The value of \code{expression} or, if the evaluation time exceeded, whatever
-is specified for \code{on_time_out}.
+is specified for \code{on_time_out}. Errors thrown by \code{expression}
+itself are passed on.
 }
 \description{
 This function interrupts an evaluation after a certain number of seconds.

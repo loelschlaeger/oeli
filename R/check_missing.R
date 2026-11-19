@@ -33,9 +33,7 @@
 #' h <- function(x) {
 #'   assert_missing(x)
 #' }
-#' \dontrun{
-#' h()
-#' }
+#' try(h())
 
 check_missing <- function(x) {
   x_missing <- missing(x)

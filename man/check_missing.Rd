@@ -44,9 +44,7 @@ g()
 h <- function(x) {
   assert_missing(x)
 }
-\dontrun{
-h()
-}
+try(h())
 }
 \seealso{
 Other package helpers:

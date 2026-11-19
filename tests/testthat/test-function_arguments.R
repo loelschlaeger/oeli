@@ -48,3 +48,12 @@ test_that("names of function arguments can be extracted", {
 })
 
 
+test_that("names of arguments of primitive functions can be extracted", {
+  expect_equal(function_arguments(sum), c("...", "na.rm"))
+  expect_equal(function_arguments(sum, with_default = FALSE), "...")
+  expect_equal(function_arguments(sum, with_ellipsis = FALSE), "na.rm")
+  expect_equal(function_arguments(`+`), c("e1", "e2"))
+
+  ### language constructs have no formal arguments
+  expect_equal(function_arguments(`[`), character())
+})

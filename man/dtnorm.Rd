@@ -32,16 +32,19 @@ rttnorm(n = 1, mean, sd, lower, upper, log = FALSE)
 A quantile.}
 
 \item{mean}{[\code{numeric(1)}]\cr
-The mean.}
+The mean (of the normal distribution before truncation).}
 
 \item{sd}{[\code{numeric(1)}]\cr
-The non-negative standard deviation.}
+The non-negative standard deviation (of the normal distribution before
+truncation).}
 
 \item{point, lower, upper}{[\code{numeric(1)}]\cr
-The truncation point.}
+The truncation point. Can be infinite as long as the truncation region is
+not empty.}
 
 \item{above}{[\code{logical(1)}]\cr
-Truncate from above? Else, from below.}
+Truncate from above (i.e., restrict to values of at most \code{point})? Else,
+from below (i.e., restrict to values of at least \code{point}).}
 
 \item{log}{[\code{logical(1)}]\cr
 For \code{dtnorm()} and \code{dttnorm()}, return the logarithm of the density value?
@@ -64,8 +67,8 @@ distribution.
 
 The function \code{rtnorm()} samples from a truncated normal distribution.
 
-The function \code{dttnorm()} and \code{rttnorm()} compute the density and sample from
-a two-sided truncated normal distribution, respectively.
+The functions \code{dttnorm()} and \code{rttnorm()} compute the density and sample
+from a two-sided truncated normal distribution, respectively.
 
 The functions with suffix \verb{_cpp} perform no input checks, hence are faster.
 }
@@ -96,7 +99,10 @@ Other simulation helpers:
 \code{\link[=dmvnorm_cpp]{dmvnorm_cpp()}},
 \code{\link[=dwishart_cpp]{dwishart_cpp()}},
 \code{\link[=gaussian_tv]{gaussian_tv()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{distribution}

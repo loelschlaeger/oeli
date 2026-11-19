@@ -16,16 +16,15 @@ Either the value of \code{expr} or in case of a failure an object of class
 }
 \description{
 This function tries to execute \code{expr} and returns a string with the
-error message if the execution failed.
+error message if the execution failed. Additionally, warnings are
+suppressed.
 }
 \details{
 This function is a wrapper for \code{\link[base]{try}}.
 }
 \examples{
-\dontrun{
 try_silent(1 + 1)
 try_silent(1 + "1")
-}
 }
 \seealso{
 Other function helpers:

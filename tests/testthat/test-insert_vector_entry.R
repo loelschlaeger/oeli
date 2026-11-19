@@ -26,3 +26,18 @@ test_that("insert vector entry works", {
     integer()
   )
 })
+
+test_that("input checks for insert vector entry work", {
+  expect_error(
+    insert_vector_entry(1:3, 0, NA),
+    "Assertion on 'p' failed"
+  )
+  expect_error(
+    insert_vector_entry(1:3, 0, 4),
+    "Assertion on 'p' failed"
+  )
+  expect_equal(
+    insert_vector_entry(c(a = 1, b = 2), 9, 1),
+    c(a = 1, 9, b = 2)
+  )
+})

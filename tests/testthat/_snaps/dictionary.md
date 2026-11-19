@@ -16,3 +16,11 @@
       - stats::nlm
       - stats::optim
 
+# dictionary works for any key and checks the inputs
+
+    Code
+      print(dictionary)
+    Output
+      <Dictionary> 
+      No elements contained.
+

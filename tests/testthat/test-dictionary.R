@@ -91,3 +91,49 @@ test_that("dictionary with optimizers works", {
     list(unconstrained = "stats::nlm")
   )
 })
+
+test_that("dictionary works for any key and checks the inputs", {
+  dictionary <- Dictionary$new(
+    key_name = "key", alias_name = "alias", value_names = "value"
+  )
+  expect_identical(dictionary$keys, character())
+  expect_snapshot(print(dictionary))
+
+  ### key is named like the argument of the remove method
+  dictionary$add(key = "key", value = 1)
+  dictionary$add(key = "other", value = 2, alias = c("a", "b"))
+  dictionary$remove("other")
+  expect_identical(dictionary$keys, "key")
+  expect_length(dictionary$alias, 0)
+  dictionary$remove("key")
+  expect_identical(dictionary$keys, character())
+
+  ### nothing is added if an input is bad
+  expect_error(
+    dictionary$add(key = "new", value = 3, alias = 1),
+    "Must be of type 'character'"
+  )
+  expect_error(
+    dictionary$add(key = "", value = 3),
+    "Assertion on 'inputs[[private$.key_name]]' failed",
+    fixed = TRUE
+  )
+  expect_identical(dictionary$keys, character())
+
+  ### keys and value names are checked
+  dictionary$add(key = "new", value = 3)
+  expect_equal(dictionary$get("new"), list(value = 3))
+  expect_equal(dictionary$get("new", value = "value"), 3)
+  expect_error(dictionary$get(c("new", "key")), "Assertion on 'key' failed")
+  expect_error(dictionary$get("key"), "The key 'key' does not exist.")
+  expect_error(
+    dictionary$get("new", value = c("value", "value")),
+    "Assertion on 'value' failed"
+  )
+  expect_error(
+    dictionary$get("new", value = "other"),
+    "The value name 'other' does not exist."
+  )
+  expect_error(dictionary$remove(1), "Assertion on 'key' failed")
+  expect_warning(dictionary$remove("key"), "The key 'key' does not exist.")
+})

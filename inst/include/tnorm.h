@@ -6,9 +6,18 @@
 
 namespace oeli {
 
+inline double tnorm_point_mass_density(double x, double atom, bool log) {
+  if (x == atom) return R_PosInf;
+  return log ? R_NegInf : 0.0;
+}
+
 inline double dtnorm(
   double x, double mean, double sd, double point, bool above, bool log = false
 ) {
+  if (sd == 0.0) {
+    const double atom = above ? std::min(mean, point) : std::max(mean, point);
+    return tnorm_point_mass_density(x, atom, log);
+  }
   const bool outside = above ? (x > point) : (x < point);
   if (outside) return log ? R_NegInf : 0.0;
   const double z = (x - mean) / sd;
@@ -21,6 +30,10 @@ inline double dtnorm(
 inline double dttnorm(
   double x, double mean, double sd, double lower, double upper, bool log = false
 ) {
+  if (sd == 0.0) {
+    const double atom = std::min(std::max(mean, lower), upper);
+    return tnorm_point_mass_density(x, atom, log);
+  }
   if (x < lower || x > upper) return log ? R_NegInf : 0.0;
   const double z_lower = (lower - mean) / sd;
   const double z_upper = (upper - mean) / sd;
@@ -43,6 +56,7 @@ inline double dttnorm(
 // rejection methods of Robert (1995): normal proposals when the truncation
 // point is negative and exponential proposals otherwise.
 inline double rtnorm_standard(double a) {
+  if (ISNAN(a) || a == R_PosInf) return R_NaN;
   if (a < 0.0) {
     for (;;) {
       const double z = norm_rand();
@@ -50,6 +64,7 @@ inline double rtnorm_standard(double a) {
     }
   }
   const double rate = 0.5 * (a + std::sqrt(a * a + 4.0));
+  if (!R_FINITE(rate)) return a;
   for (;;) {
     const double z = a - std::log(unif_rand()) / rate;
     if (unif_rand() <= std::exp(-0.5 * (z - rate) * (z - rate))) return z;
@@ -59,9 +74,14 @@ inline double rtnorm_standard(double a) {
 inline double rtnorm(
   double mean, double sd, double point, bool above, bool log = false
 ) {
-  const double z = (point - mean) / sd;
-  const double standard = above ? -rtnorm_standard(-z) : rtnorm_standard(z);
-  const double draw = mean + sd * standard;
+  double draw;
+  if (sd == 0.0) {
+    draw = above ? std::min(mean, point) : std::max(mean, point);
+  } else {
+    const double z = (point - mean) / sd;
+    const double standard = above ? -rtnorm_standard(-z) : rtnorm_standard(z);
+    draw = mean + sd * standard;
+  }
   return log ? std::exp(draw) : draw;
 }
 
@@ -70,6 +90,10 @@ inline double rtnorm(
 inline double rttnorm(
   double mean, double sd, double lower, double upper, bool log = false
 ) {
+  if (sd == 0.0) {
+    const double atom = std::min(std::max(mean, lower), upper);
+    return log ? std::exp(atom) : atom;
+  }
   const double z_lower = (lower - mean) / sd;
   const double z_upper = (upper - mean) / sd;
   const double u = unif_rand();

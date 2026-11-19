@@ -2,7 +2,8 @@
 #'
 #' @description
 #' This function tries to execute \code{expr} and returns a string with the
-#' error message if the execution failed.
+#' error message if the execution failed. Additionally, warnings are
+#' suppressed.
 #'
 #' @details
 #' This function is a wrapper for \code{\link[base]{try}}.
@@ -19,10 +20,8 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' try_silent(1 + 1)
 #' try_silent(1 + "1")
-#' }
 
 try_silent <- function(expr) {
   out <- suppressWarnings(try(expr, silent = TRUE))

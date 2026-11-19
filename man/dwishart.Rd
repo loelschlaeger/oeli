@@ -17,19 +17,19 @@ rwishart(n = 1, df, scale, inv = FALSE)
 }
 \arguments{
 \item{x}{[\code{matrix()}]\cr
-A covariance matrix of dimension \code{p}.}
+A positive definite covariance matrix of dimension \code{p}.}
 
 \item{df}{[\code{numeric(1)}]\cr
 The degrees of freedom, at least \code{p}.}
 
 \item{scale}{[\code{matrix()}]\cr
-The scale covariance matrix of dimension \code{p}.}
+The positive definite scale covariance matrix of dimension \code{p}.}
 
 \item{log}{[\code{logical(1)}]\cr
 Return the logarithm of the density value?}
 
 \item{inv}{[\code{logical(1)}]\cr
-Use this inverse Wishart distribution?}
+Use the inverse Wishart distribution?}
 
 \item{n}{[\code{integer(1)}]\cr
 The number of requested samples.}
@@ -78,7 +78,10 @@ Other simulation helpers:
 \code{\link[=dmvnorm_cpp]{dmvnorm_cpp()}},
 \code{\link[=dtnorm_cpp]{dtnorm_cpp()}},
 \code{\link[=gaussian_tv]{gaussian_tv()}},
-\code{\link[=simulate_markov_chain]{simulate_markov_chain()}}
+\code{\link[=halton_points]{halton_points()}},
+\code{\link[=lhs_points]{lhs_points()}},
+\code{\link[=simulate_markov_chain]{simulate_markov_chain()}},
+\code{\link[=sobol_points]{sobol_points()}}
 }
 \concept{simulation helpers}
 \keyword{distribution}

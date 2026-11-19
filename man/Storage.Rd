@@ -8,10 +8,10 @@ The output depends on the method:
 \itemize{
 \item \code{$new()} returns a \code{Storage} object.
 \item \code{$add()}, \code{$remove()}, and \code{$print()} invisibly return the
-\code{Storage} object (to allow for method chaining)
-\item \code{$get()} returns the requested element(s)
-\item \code{$number()} returns an \code{integer}
-\item \code{$indices()} return an \code{integer} \code{vector}
+\code{Storage} object (to allow for method chaining).
+\item \code{$get()} returns a \code{list} of the requested element(s).
+\item \code{$number()} returns an \code{integer}.
+\item \code{$indices()} returns an \code{integer} \code{vector}.
 }
 }
 \description{
@@ -92,7 +92,7 @@ The identifiers used.}
     \item{\code{confirm}}{[\code{logical(1)}]\cr
 The default value for confirmations.}
 
-    \item{\code{missing_identifier}}{[\code{logical(1)}]\cr
+    \item{\code{missing_identifier}}{[\code{logical(1)} | \code{NA}]\cr
 The default value for not specified identifiers.}
 
     \item{\code{hide_warnings}}{[\code{logical(1)}]\cr
@@ -149,7 +149,7 @@ One or more identifiers (the identifier \code{"all"} is reserved to select
 all elements).}
       \item{\code{confirm}}{[\code{logical(1)}]\cr
 Prompted for confirmation?}
-      \item{\code{missing_identifier}}{[\code{logical(1)} | NA]\cr
+      \item{\code{missing_identifier}}{[\code{logical(1)} | \code{NA}]\cr
 The value for not specified identifiers.}
     }
     \if{html}{\out{</div>}}
@@ -192,7 +192,7 @@ identifier must be \code{TRUE})
 }}
       \item{\code{confirm}}{[\code{logical(1)}]\cr
 Prompted for confirmation?}
-      \item{\code{missing_identifier}}{[\code{logical(1)} | NA]\cr
+      \item{\code{missing_identifier}}{[\code{logical(1)} | \code{NA}]\cr
 The value for not specified identifiers.}
       \item{\code{id_names}}{[\code{logical(1)}]\cr
 Name the elements according to their ids?}
@@ -205,7 +205,7 @@ Name the elements according to their ids?}
 \if{html}{\out{<a id="method-Storage-remove"></a>}}
 \if{latex}{\out{\hypertarget{method-Storage-remove}{}}}
 \subsection{\code{Storage$remove()}}{
-  removing elements
+  Removing elements.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{Storage$remove(
@@ -237,10 +237,12 @@ identifier must be \code{TRUE})
 }}
       \item{\code{confirm}}{[\code{logical(1)}]\cr
 Prompted for confirmation?}
-      \item{\code{missing_identifier}}{[\code{logical(1)} | NA]\cr
+      \item{\code{missing_identifier}}{[\code{logical(1)} | \code{NA}]\cr
 The value for not specified identifiers.}
       \item{\code{shift_ids}}{[\code{logical(1)}]\cr
-Shift ids when in-between elements are removed?}
+Shift ids when in-between elements are removed? If \code{FALSE}, the
+other elements keep their ids and the removed elements are replaced by
+\code{NULL}.}
     }
     \if{html}{\out{</div>}}
   }
@@ -267,7 +269,7 @@ Shift ids when in-between elements are removed?}
       \item{\code{identifier}}{[\code{character()}]\cr
 One or more identifiers (the identifier \code{"all"} is reserved to select
 all elements).}
-      \item{\code{missing_identifier}}{[\code{logical(1)} | NA]\cr
+      \item{\code{missing_identifier}}{[\code{logical(1)} | \code{NA}]\cr
 The value for not specified identifiers.}
       \item{\code{logical}}{[\code{character(1)}]\cr
 In the case that multiple identifiers are selected, how should they be

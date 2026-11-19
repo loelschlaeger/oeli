@@ -14,7 +14,8 @@ unexpected_error(
 An error message.}
 
 \item{issue_link}{[\code{character(1)}]\cr
-The URL to an issues site.}
+The URL to the issues site of a GitHub repository (of the form
+\code{"https://github.com/<user>/<repository>/issues"}).}
 }
 \value{
 No return value, but it throws an error.
@@ -22,6 +23,10 @@ No return value, but it throws an error.
 \description{
 This function reacts to an unexpected error by throwing an error and linking
 to an issue site with the request to submit an issue.
+}
+\examples{
+try(unexpected_error())
+try(unexpected_error(msg = "This case should not occur."))
 }
 \seealso{
 Other package helpers:

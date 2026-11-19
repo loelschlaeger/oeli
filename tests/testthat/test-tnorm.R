@@ -94,3 +94,65 @@ test_that("univariate doubly truncated normal can be drawn", {
   expect_length(draws, 4)
   expect_true(all(draws > 39 & draws < 40))
 })
+
+test_that("truncated normal with standard deviation zero is a point mass", {
+  ### mean lies in the truncation region
+  expect_equal(rtnorm(n = 2, mean = 0, sd = 0, point = -1, above = FALSE), c(0, 0))
+  expect_equal(rtnorm(mean = 0, sd = 0, point = 0, above = FALSE), 0)
+  expect_equal(rttnorm(mean = 0, sd = 0, lower = -1, upper = 1), 0)
+
+  ### mean lies outside the truncation region
+  expect_equal(rtnorm(mean = 0, sd = 0, point = 1, above = FALSE), 1)
+  expect_equal(rtnorm(mean = 0, sd = 0, point = -1, above = TRUE), -1)
+  expect_equal(rtnorm(mean = 0, sd = 0, point = 1, above = FALSE, log = TRUE), exp(1))
+  expect_equal(rttnorm(mean = 0, sd = 0, lower = 1, upper = 2), 1)
+  expect_equal(rttnorm(mean = 3, sd = 0, lower = 1, upper = 2), 2)
+
+  ### density is infinite at the point mass and zero elsewhere
+  expect_identical(dtnorm(1, mean = 0, sd = 0, point = 1, above = FALSE), Inf)
+  expect_identical(dtnorm(0, mean = 0, sd = 0, point = 1, above = FALSE), 0)
+  expect_identical(dtnorm(2, mean = 0, sd = 0, point = 1, above = FALSE), 0)
+  expect_identical(
+    dtnorm(2, mean = 0, sd = 0, point = 1, above = FALSE, log = TRUE), -Inf
+  )
+  expect_identical(dttnorm(0, mean = 0, sd = 0, lower = -1, upper = 1), Inf)
+  expect_identical(dttnorm(0.5, mean = 0, sd = 0, lower = -1, upper = 1), 0)
+  expect_identical(dttnorm(1, mean = 0, sd = 0, lower = 1, upper = 2), Inf)
+})
+
+test_that("empty truncation regions are rejected", {
+  expect_error(
+    rtnorm(mean = 0, sd = 1, point = Inf, above = FALSE),
+    "Input `point` is bad: Must not be Inf"
+  )
+  expect_error(
+    rtnorm(mean = 0, sd = 1, point = -Inf, above = TRUE),
+    "Input `point` is bad: Must not be -Inf"
+  )
+  expect_error(
+    dtnorm(0, mean = 0, sd = 1, point = Inf, above = FALSE),
+    "Input `point` is bad: Must not be Inf"
+  )
+  expect_error(
+    rttnorm(mean = 0, sd = 1, lower = Inf, upper = Inf),
+    "Input `lower` is bad: Must not be Inf"
+  )
+  expect_error(
+    dttnorm(0, mean = 0, sd = 1, lower = -Inf, upper = -Inf),
+    "Input `upper` is bad: Must not be -Inf"
+  )
+  expect_error(
+    rttnorm(mean = 0, sd = 1, lower = 1, upper = 0),
+    "Input `upper` is bad"
+  )
+
+  ### unbounded truncation region
+  expect_length(rtnorm(n = 3, mean = 0, sd = 1, point = -Inf, above = FALSE), 3)
+  expect_equal(dtnorm(0.5, mean = 0, sd = 1, point = Inf, above = TRUE), dnorm(0.5))
+
+  ### functions without input checks return NaN
+  expect_identical(rtnorm_cpp(0, 1, Inf, FALSE), NaN)
+  expect_identical(rtnorm_cpp(0, 1, -Inf, TRUE), NaN)
+  expect_identical(rtnorm_cpp(NaN, 1, 0, FALSE), NaN)
+  expect_identical(rtnorm_cpp(0, 1, 1e308, FALSE), 1e308)
+})

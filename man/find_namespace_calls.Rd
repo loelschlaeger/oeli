@@ -2,7 +2,7 @@
 % Please edit documentation in R/find_namespace_calls.R
 \name{find_namespace_calls}
 \alias{find_namespace_calls}
-\title{Namespace calls}
+\title{Find namespace calls}
 \usage{
 find_namespace_calls(path = "R", triple_colon = FALSE, as_list = FALSE)
 }
@@ -18,7 +18,9 @@ Also search for \code{:::}?}
 Simplify the output into a \code{list} of unique function names per package?}
 }
 \value{
-A \code{data.frame}. If \code{as_list = TRUE}, a \code{list}.
+A \code{data.frame} with one row per namespace call and columns \code{file},
+\code{line_number}, \code{call}, \code{pkg}, and \code{fun}. If \code{as_list = TRUE}, a \code{list} of
+unique function names per package.
 }
 \description{
 This function searches for namespace calls in \code{.R} files, i.e., code lines of

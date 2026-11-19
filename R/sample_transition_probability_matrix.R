@@ -1,7 +1,7 @@
 #' Sample transition probability matrices
 #'
 #' @description
-#' This function returns a random, squared matrix of dimension \code{dim}
+#' This function returns a random, square matrix of dimension \code{dim}
 #' that fulfills the properties of a transition probability matrix.
 #'
 #' @inheritParams sample_correlation_matrix

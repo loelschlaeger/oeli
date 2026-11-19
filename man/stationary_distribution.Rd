@@ -12,10 +12,11 @@ A transition probability matrix.}
 
 \item{soft_fail}{[\code{logical(1)}]\cr
 Return the discrete uniform distribution if the computation of the stationary
-distribution fails for some reason? Else, throw an error.}
+distribution fails (which is the case if the stationary distribution is not
+unique)? Else, throw an error.}
 }
 \value{
-A \code{numeric} vector.
+A \code{numeric} vector, the stationary distribution.
 }
 \description{
 This function computes the stationary distribution corresponding to a

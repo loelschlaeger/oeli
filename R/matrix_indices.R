@@ -13,7 +13,8 @@
 #' Exclude indices where row equals column?
 #'
 #' @return
-#' A \code{character} \code{vector}.
+#' A \code{character} \code{vector} with one element per matrix element (in
+#' column-major order).
 #'
 #' @export
 #' @keywords indexing
@@ -34,6 +35,9 @@ matrix_indices <- function(x, prefix = "", exclude_diagonal = FALSE) {
   indices <- expand.grid(seq_len(rows), seq_len(cols))
   if (exclude_diagonal) {
     indices <- indices[apply(indices, 1, function(x) length(unique(x)) != 1), ]
+  }
+  if (nrow(indices) == 0) {
+    return(character())
   }
   indices <- apply(indices, 1, paste, collapse = "")
   paste0(prefix, indices)

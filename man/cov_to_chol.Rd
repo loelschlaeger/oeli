@@ -14,7 +14,7 @@ unique_chol(chol)
 }
 \arguments{
 \item{cov}{[\code{matrix()}]\cr
-A covariance matrix.
+A positive definite covariance matrix.
 
 It can also be the zero matrix, in which case the Cholesky root is defined as
 the zero matrix.}
@@ -24,13 +24,19 @@ Ensure that the Cholesky decomposition is unique by restricting the diagonal
 elements to be positive?}
 
 \item{chol}{[\code{numeric()}]\cr
-Cholesky root elements.}
+Cholesky root elements, i.e., the \code{p * (p + 1) / 2} elements of the
+lower-triangular Cholesky root of a covariance matrix of dimension \code{p}
+(column by column).}
 }
 \value{
 For \code{\link{cov_to_chol}} a \code{numeric} \code{vector} of Cholesky root
 elements.
 
 For \code{\link{chol_to_cov}} a covariance \code{matrix}.
+
+For \code{\link{unique_chol}} a \code{numeric} \code{vector} of Cholesky
+root elements with a non-negative diagonal, which define the same covariance
+matrix as \code{chol}.
 }
 \description{
 These functions compute the Cholesky root elements of a covariance matrix

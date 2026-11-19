@@ -17,7 +17,7 @@
 #' if the R session is interrupted or crashes before the simulation completes.
 #' To enable backup, set `backup = TRUE` in the `$go()` method, which will
 #' create a backup directory at the location specified by `path`.
-#' To restore, use `Simulator$initialize(use_backup = path)`.
+#' To restore, use `Simulator$new(use_backup = path)`.
 #'
 #' ## More runs and re-run
 #' If additional simulation runs are needed, simply call the `$go()` method
@@ -45,13 +45,13 @@
 #' @family simulation helpers
 #' @export
 #'
-#' @examples
+#' @examplesIf all(vapply(c("dplyr", "future.apply", "glue", "progressr", "tibble"), requireNamespace, logical(1), quietly = TRUE))
 #' # 1. Initialize a new simulation setup:
 #' object <- Simulator$new(verbose = TRUE)
 #'
 #' # 2. Define function `f` and arguments (if any):
 #' f <- function(x, y = 1) {
-#'   Sys.sleep(runif(1)) # to see progress updates
+#'   Sys.sleep(0.1) # to see progress updates
 #'   x + y
 #' }
 #' x_args <- list(1, 2)
@@ -104,9 +104,19 @@ Simulator <- R6::R6Class(
       use_backup = NULL, verbose = getOption("verbose", default = FALSE)
     ) {
 
+      require_packages(
+        c("dplyr", "future.apply", "glue", "progressr", "tibble"),
+        "The `Simulator` object"
+      )
       private$.verbose <- isTRUE(verbose)
 
       if (is.null(use_backup)) {
+        private$.cases <- tibble::tibble(
+          .case = integer(),
+          .pending = logical(),
+          .error = logical(),
+          .run = integer()
+        )
         private$.status("Created {.cls Simulator}, call {.fun $define} next.")
       } else {
         input_check_response(
@@ -123,7 +133,7 @@ Simulator <- R6::R6Class(
         self_old <- readRDS(file.path(use_backup, "Simulator_object.rds"))
         list2env(
           mget(
-            c(".verbose", ".f", ".args", ".results", ".cases"),
+            c(".f", ".args", ".results", ".cases"),
             envir = self_old$.__enclos_env__$private
           ),
           envir = self$.__enclos_env__$private
@@ -233,11 +243,15 @@ Simulator <- R6::R6Class(
       path = paste0("backup_", format(Sys.time(), "%Y-%m-%d-%H-%M-%S"))
     ) {
 
+      ### defined?
+      if (is.null(private$.f)) {
+        cli::cli_abort(
+          "No definition provided yet, call {.fun $define} first.",
+          call = NULL
+        )
+      }
+
       ### input checks
-      input_check_response(
-        check = check_missing(runs),
-        var_name = "runs"
-      )
       input_check_response(
         check = checkmate::check_count(runs, positive = FALSE),
         var_name = "runs"
@@ -259,7 +273,7 @@ Simulator <- R6::R6Class(
         saveRDS(self, file = sprintf("%s/Simulator_object.rds", path))
         private$.status("Saving backup to path {.path {normalizePath(path)}}.")
       }
-      private$.status("Started simulation with {nrow(cases)} cases...")
+      private$.status("Started simulation with {nrow(cases)} case{?s}...")
       progress_step <- progressr::progressor(steps = nrow(cases))
       f <- private$.f # need to put f in environment
 
@@ -366,12 +380,7 @@ Simulator <- R6::R6Class(
     .f = NULL,
     .args = list(),
     .results = list(),
-    .cases = tibble::tibble(
-      .case = integer(),
-      .pending = logical(),
-      .error = logical(),
-      .run = integer()
-    ),
+    .cases = NULL,
     .reserved_vars = c(".case", ".pending", ".error", ".run"),
 
     .status = function(msg, verbose = private$.verbose) {

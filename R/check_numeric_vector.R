@@ -17,9 +17,7 @@
 #' x <- c(1, 2, "3")
 #' check_numeric_vector(x)
 #' test_numeric_vector(x)
-#' \dontrun{
-#' assert_numeric_vector(x)
-#' }
+#' try(assert_numeric_vector(x))
 
 check_numeric_vector <- function(
     x, lower = -Inf, upper = Inf, finite = FALSE, any.missing = TRUE,

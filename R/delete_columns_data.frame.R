@@ -31,6 +31,6 @@ delete_columns_data.frame <- function(df, column_names) {
     check = checkmate::check_names(column_names, subset.of = names(df)),
     var_name = "column_names"
   )
-  df[column_names] <- NULL
+  df[unique(column_names)] <- NULL
   return(df)
 }

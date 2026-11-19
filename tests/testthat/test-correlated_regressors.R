@@ -1,12 +1,17 @@
-test_that("simulating regressors works", {
-
-  ### multivariate normal regressors
+test_that("simulating normal regressors works", {
   labels <- c("N1", "N2", "N3")
   n <- 100
   data <- correlated_regressors(labels, n, verbose = FALSE)
   checkmate::expect_data_frame(data, col.names = "strict", nrows = n)
+  expect_named(data, labels)
+  data <- correlated_regressors("N", n = 1)
+  checkmate::expect_data_frame(data, nrows = 1, ncols = 1)
+  data <- correlated_regressors(labels, n = 1)
+  checkmate::expect_data_frame(data, nrows = 1, ncols = 3)
+})
 
-  ### custom marginals
+test_that("simulating regressors with custom marginals works", {
+  skip_if_not_installed("SimMultiCorrData")
   set.seed(1)
   labels <- c("P", "C", "N1", "N2", "U")
   n <- 100
@@ -29,4 +34,55 @@ test_that("simulating regressors works", {
     verbose = FALSE
   )
   checkmate::expect_data_frame(data, col.names = "strict", nrows = n)
+})
+
+test_that("input checks for marginal distributions work", {
+  skip_if_not_installed("SimMultiCorrData")
+  labels <- c("a", "b")
+  expect_error(
+    correlated_regressors(labels, marginals = list(a = "poisson")),
+    "Input `marginals` is bad"
+  )
+  expect_error(
+    correlated_regressors(labels, marginals = list(a = list(type = "other"))),
+    "Element \"type\" of element \"a\" in input `marginals` is bad"
+  )
+  expect_error(
+    correlated_regressors(
+      labels, marginals = list(a = list(type = "poisson", lambda = 0))
+    ),
+    "Element \"lambda\" of element \"a\" in input `marginals` is bad"
+  )
+  expect_error(
+    correlated_regressors(
+      labels, marginals = list(a = list(type = "normal", mean = 0, sd = 0))
+    ),
+    "Element \"sd\" of element \"a\" in input `marginals` is bad"
+  )
+  expect_error(
+    correlated_regressors(
+      labels, marginals = list(a = list(type = "uniform", min = 1, max = 1))
+    ),
+    "Element \"max\" of element \"a\" in input `marginals` is bad"
+  )
+})
+
+test_that("reporting impossible correlations works", {
+  skip_if_not_installed("SimMultiCorrData")
+  set.seed(1)
+  labels <- c("pois", "norm", "cat")
+  marginals <- list(
+    pois = list(type = "poisson", lambda = 0.1),
+    cat = list(type = "categorical", p = c(0.9, 0.1))
+  )
+  correlation <- matrix(c(1, 0.99, 0, 0.99, 1, 0, 0, 0, 1), nrow = 3)
+  expect_warning(
+    data <- correlated_regressors(
+      labels = labels, n = 10, marginals = marginals, correlation = correlation
+    ),
+    "correlation[1,2] = 0.99",
+    fixed = TRUE
+  )
+  checkmate::expect_data_frame(data, nrows = 10, ncols = 3)
+  expect_named(data, labels)
 })

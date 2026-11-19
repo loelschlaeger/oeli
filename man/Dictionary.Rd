@@ -124,9 +124,9 @@ Available keys per alias value.}
 The name for the key variable.}
       \item{\code{alias_name}}{[\code{NULL} | \code{character(1)}]\cr
 Optionally the name for the alias variable.}
-      \item{\code{value_names}}{[\code{character(0)}]\cr
+      \item{\code{value_names}}{[\code{character()}]\cr
 The names of the values connected to a key.}
-      \item{\code{value_assert}}{[\code{alist(1)}]\cr
+      \item{\code{value_assert}}{[\code{alist()}]\cr
 For each element in \code{value_names}, \code{value_assert} \emph{can} have an
 identically named element of the form \code{checkmate::assert*(...)}, where
 \code{...} can be any argument for the assertion function except for the
@@ -136,10 +136,10 @@ Allow overwriting existing keys with new values?
 Duplicate keys are never allowed.}
       \item{\code{keys_reserved}}{[\code{character()}]\cr
 Names that must not be used as keys.}
-      \item{\code{alias_choices}}{[\code{NULL} or \code{character()}]\cr
+      \item{\code{alias_choices}}{[\code{NULL} | \code{character()}]\cr
 Optionally possible values for the alias. Can also be \code{NULL}, then all
 alias values are allowed.}
-      \item{\code{dictionary_name}}{[\code{NULL} or \code{character()}]\cr
+      \item{\code{dictionary_name}}{[\code{NULL} | \code{character(1)}]\cr
 Optionally the name for the dictionary.}
     }
     \if{html}{\out{</div>}}
@@ -161,7 +161,8 @@ Optionally the name for the dictionary.}
     \describe{
       \item{\code{...}}{Values for
 \itemize{
-\item the key variable \code{key_name} (must be a single \code{character}),
+\item the key variable \code{key_name} (must be a single, non-empty
+\code{character}),
 \item the alias variable \code{alias_name} (optionally, must then be a
 \code{character} \code{vector}),
 \item all the variables specified for \code{value_names} (if any, they must
@@ -169,6 +170,9 @@ comply to the \code{value_assert} checks).
 }}
     }
     \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Invisibly the \code{Dictionary} object.
   }
 }
 
@@ -186,7 +190,7 @@ comply to the \code{value_assert} checks).
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{key}}{[\code{character(1)}]\cr
-A value for the key variable \code{key_name}. Use the \code{$keys} method for
+A value for the key variable \code{key_name}. Use the \code{$keys} field for
 available keys.}
       \item{\code{value}}{[\code{NULL} | \code{character(1)}]\cr
 One of the elements in \code{value_names}, selecting the required value.
@@ -194,6 +198,10 @@ Can also be \code{NULL} (default) for all values connected to the
 \code{key}, returned as a \code{list}.}
     }
     \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    The selected value, or a \code{list} of all values connected to the
+\code{key}.
   }
 }
 
@@ -211,10 +219,13 @@ Can also be \code{NULL} (default) for all values connected to the
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{key}}{[\code{character(1)}]\cr
-A value for the key variable \code{key_name}. Use the \code{$keys} method for
+A value for the key variable \code{key_name}. Use the \code{$keys} field for
 available keys.}
     }
     \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Invisibly the \code{Dictionary} object.
   }
 }
 
@@ -227,6 +238,9 @@ available keys.}
     \if{html}{\out{<div class="r">}}
     \preformatted{Dictionary$print()}
     \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Invisibly the \code{Dictionary} object.
   }
 }
 

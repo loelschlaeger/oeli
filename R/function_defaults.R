@@ -12,7 +12,8 @@
 #' Can be \code{NULL} (default) to not exclude any argument names.
 #'
 #' @return
-#' A named \code{list}.
+#' A named \code{list} of the default values as (unevaluated) expressions,
+#' which is empty if no argument of \code{f} has a default value.
 #'
 #' @keywords functional
 #' @family function helpers
@@ -32,7 +33,10 @@ function_defaults <- function(f, exclude = NULL) {
     checkmate::check_character(exclude, null.ok = TRUE),
     "exclude"
   )
-  formals_f <- formals(f)
+  if (is.primitive(f)) {
+    f <- args(f)
+  }
+  formals_f <- if (is.null(f)) list() else as.list(formals(f))
   no_default <- vapply(formals_f, function(arg) {
     is.symbol(arg) && !nzchar(as.character(arg))
   }, logical(1))

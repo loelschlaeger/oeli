@@ -2,9 +2,14 @@
 #'
 #' @description
 #' These functions check whether the input fulfills the properties of a
-#' correlation matrix.
+#' correlation matrix, i.e., whether it is a square, symmetric, and positive
+#' semi-definite matrix with ones on the diagonal and values between -1 and 1.
 #'
 #' @inheritParams check_covariance_matrix
+#'
+#' @param tolerance \[`numeric(1)`\]\cr
+#' A non-negative tolerance value, which is used when checking for symmetry,
+#' for ones on the diagonal, and for non-negative eigenvalues.
 #'
 #' @return
 #' Same as documented in \code{\link[checkmate]{check_matrix}}.
@@ -17,9 +22,7 @@
 #' M <- matrix(c(1,  0.9,  0.9, 0.9,  1,  -0.9, 0.9,  -0.9,  1), nrow = 3)
 #' check_correlation_matrix(M)
 #' test_correlation_matrix(M)
-#' \dontrun{
-#' assert_correlation_matrix(M)
-#' }
+#' try(assert_correlation_matrix(M))
 
 check_correlation_matrix <- function(
     x, dim = NULL, tolerance = sqrt(.Machine$double.eps)
@@ -50,7 +53,10 @@ check_correlation_matrix <- function(
   if (any(x < -1 | x > 1)) {
     return("Must have values between -1 and 1")
   }
-  if (any(eigen(x, symmetric = TRUE, only.values = TRUE)$values < -tolerance)) {
+  if (
+    nrow(x) > 0 &&
+      any(eigen(x, symmetric = TRUE, only.values = TRUE)$values < -tolerance)
+  ) {
     return("Must have positive eigenvalues only")
   }
   if (!is.null(dim)) {

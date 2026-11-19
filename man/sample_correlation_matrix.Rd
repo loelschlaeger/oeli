@@ -15,8 +15,8 @@ The degrees of freedom of the inverse Wishart distribution greater or equal
 \code{dim}.}
 
 \item{scale}{[\code{matrix()}]\cr
-The scale covariance matrix of the inverse Wishart distribution of dimension
-\code{dim}.}
+The positive definite scale covariance matrix of the inverse Wishart
+distribution of dimension \code{dim}.}
 }
 \value{
 A correlation \code{matrix}.

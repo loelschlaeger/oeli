@@ -15,3 +15,9 @@ test_that("determination of variable name works", {
     "unnamed"
   )
 })
+
+test_that("fallback is used if no variable is passed", {
+  expect_equal(variable_name(), "unnamed")
+  f <- function(x) variable_name(x, fallback = "fallback")
+  expect_equal(f(), "fallback")
+})

@@ -7,7 +7,7 @@
 #' @inheritParams sample_correlation_matrix
 #'
 #' @param diag \[`logical(1)`\]\cr
-#' Diagonal matrix?
+#' Return a diagonal matrix (by setting the covariances to zero)?
 #'
 #' @return
 #' A covariance \code{matrix}.

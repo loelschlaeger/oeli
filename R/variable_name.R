@@ -28,7 +28,7 @@ variable_name <- function(variable, fallback = "unnamed") {
     eval.parent(substitute(substitute(variable))),
     width.cutoff = 500L
   )
-  if (!checkmate::test_string(argument_name)) {
+  if (!checkmate::test_string(argument_name, min.chars = 1)) {
     checkmate::assert_string(fallback)
     argument_name <- fallback
   }

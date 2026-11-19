@@ -19,7 +19,7 @@
 #' @export
 #'
 #' @references
-#' Based on https://stackoverflow.com/a/19274414.
+#' Based on <https://stackoverflow.com/a/19274414>.
 #'
 #' @examples
 #' x <- 1:10
@@ -39,7 +39,7 @@ split_vector_at <- function(x, at) {
   if (length(x) %in% c(0, 1)) {
     return(list(x))
   }
-  at <- unique(c(1L, at, length(x) + 1L))
+  at <- unique(c(1L, sort(at), length(x) + 1L))
   Map(
     function(x, i, j) x[i:j], list(x),
     utils::head(at, -1L), utils::tail(at, -1L) - 1L

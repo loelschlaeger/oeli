@@ -14,7 +14,8 @@
 #' Prepend column names of `x` (if not `NA`)?
 #'
 #' @return
-#' A `character()`.
+#' A `character()` with one element per column of `x`, where the values are
+#' sorted by decreasing occurrence.
 #'
 #' @export
 #' @keywords packaging
@@ -47,7 +48,9 @@ occurrence_info <- function(x, relative = FALSE, named = FALSE) {
   table_values <- lapply(x, table, useNA = "ifany")
   for (i in seq_len(n)) {
     tab <- table_values[[i]] |> sort(decreasing = TRUE)
-    occ <- if (relative) {
+    occ <- if (length(tab) == 0) {
+      ""
+    } else if (relative) {
       paste0(ceiling(tab / r * 100), "% ", names(tab), collapse = ", ")
     } else {
       paste0(tab, "x ", names(tab), collapse = ", ")

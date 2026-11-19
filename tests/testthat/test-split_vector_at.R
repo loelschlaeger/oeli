@@ -28,3 +28,14 @@ test_that("splitting a vector works", {
     list(1)
   )
 })
+
+test_that("splitting a vector does not depend on the order of positions", {
+  expect_equal(
+    split_vector_at(1:10, c(5, 2)),
+    list(1L, 2:4, 5:10)
+  )
+  expect_equal(
+    split_vector_at(1:10, c(7, 5, 3, 2)),
+    split_vector_at(1:10, c(2, 3, 5, 7))
+  )
+})

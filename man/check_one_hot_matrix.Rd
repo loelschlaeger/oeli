@@ -40,7 +40,8 @@ Exact number of rows.}
 Exact number of columns.}
 
 \item{tolerance}{[\code{numeric(1)}]\cr
-A non-negative tolerance value.}
+A non-negative tolerance value, which is used when checking whether the
+entries are equal to \code{0} or \code{1}.}
 
 \item{.var.name}{[\code{character(1)}]\cr
 Name of the checked object to print in assertions. Defaults to
@@ -66,9 +67,7 @@ x <- matrix(c(
 
 check_one_hot_matrix(x)
 test_one_hot_matrix(x)
-\dontrun{
-assert_one_hot_matrix(x)
-}
+try(assert_one_hot_matrix(x))
 }
 \seealso{
 Other matrix helpers:

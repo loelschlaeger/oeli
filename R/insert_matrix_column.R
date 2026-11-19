@@ -52,10 +52,13 @@ insert_matrix_column <- function(A, x, p) {
       length(x) == 1 || length(x) == nrow(A)
   )
   checkmate::assert_integerish(
-    p, lower = 0, upper = n, unique = TRUE, max.len = n + 1
+    p, lower = 0, upper = n, unique = TRUE, max.len = n + 1, any.missing = FALSE
   )
   if (length(p) == 0) {
     return(A)
+  }
+  if (nrow(A) == 0) {
+    x <- x[0]
   }
   p <- sort(p)
   for (i in seq_along(p)) {

@@ -11,13 +11,13 @@ function_body(fun, braces = FALSE, nchar = getOption("width") - 4)
 A \code{function}.}
 
 \item{braces}{[\code{logical(1)}]\cr
-Keep \code{"{"} and \code{"}"} at start and end (if any)?}
+Keep the curly brackets that enclose the body (if any)?}
 
 \item{nchar}{[\code{integer(1)}]\cr
 The maximum number of characters before abbreviation, at least \code{3}.}
 }
 \value{
-A \code{character}, the body of \code{f}.
+A \code{character}, the body of \code{fun}.
 }
 \description{
 This function extracts the body of a function as a single \code{character}.

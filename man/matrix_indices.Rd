@@ -17,7 +17,8 @@ A prefix for the indices.}
 Exclude indices where row equals column?}
 }
 \value{
-A \code{character} \code{vector}.
+A \code{character} \code{vector} with one element per matrix element (in
+column-major order).
 }
 \description{
 This function returns \code{matrix} indices as \code{character}.

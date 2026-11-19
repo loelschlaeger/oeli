@@ -17,7 +17,8 @@ Report relative (in percent) instead of absolute occurrences?}
 Prepend column names of \code{x} (if not \code{NA})?}
 }
 \value{
-A \code{character()}.
+A \code{character()} with one element per column of \code{x}, where the values are
+sorted by decreasing occurrence.
 }
 \description{
 This function provides verbose information about absolute or relative

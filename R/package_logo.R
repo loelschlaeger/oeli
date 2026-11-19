@@ -9,7 +9,8 @@
 #' @references
 #' - This function builds upon \code{\link[hexSticker]{sticker}} and requires
 #'   the packages \pkg{ggplot2} and \pkg{hexSticker} to be installed.
-#' - Use \code{\link[usethis]{use_logo}} to set up the logo for a package.
+#' - Use `use_logo()` from the `{usethis}` package to set up the logo for a
+#'   package.
 #'
 #' @param package_name \[`character(1)`\]\cr
 #' The package name.
@@ -44,17 +45,7 @@ package_logo <- function(
   ) {
 
   ### check if suggested packages are installed
-  for (pkg in c("ggplot2", "hexSticker")) {
-    if (!requireNamespace(pkg, quietly = TRUE)) {
-      cli::cli_abort(
-        paste(
-          "Package {.pkg {pkg}} is required to create a package logo,",
-          "install it via {.code install.packages(\"{pkg}\")}."
-        ),
-        call = NULL
-      )
-    }
-  }
+  require_packages(c("ggplot2", "hexSticker"), "The function `package_logo()`")
 
   ### input checks
   input_check_response(
