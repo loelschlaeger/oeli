@@ -18,7 +18,7 @@ function_body(fun, braces = FALSE, nchar = getOption("width") - 4)
 - braces:
 
   \[`logical(1)`\]  
-  Keep `"{"` and `"}"` at start and end (if any)?
+  Keep the curly brackets that enclose the body (if any)?
 
 - nchar:
 
@@ -27,7 +27,7 @@ function_body(fun, braces = FALSE, nchar = getOption("width") - 4)
 
 ## Value
 
-A `character`, the body of `f`.
+A `character`, the body of `fun`.
 
 ## See also
 

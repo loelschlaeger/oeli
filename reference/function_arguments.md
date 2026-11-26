@@ -50,4 +50,6 @@ function_arguments(f, with_default = FALSE)
 #> [1] "a"   "..."
 function_arguments(f, with_ellipsis = FALSE)
 #> [1] "a" "b" "c"
+function_arguments(sum)
+#> [1] "..."   "na.rm"
 ```

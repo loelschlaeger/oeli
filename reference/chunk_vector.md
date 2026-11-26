@@ -85,5 +85,5 @@ chunk_vector(x, n = 3, type = 2)
 #> [1] 10 11 12
 #> 
 try(chunk_vector(x, n = 5, strict = TRUE))
-#> Error : Input `n` is bad: Not a multiple of 'length(x)'
+#> Error : Input `n` is bad: Must be a divisor of 'length(x)'
 ```

@@ -20,28 +20,27 @@ the date, temperature, and winning times for men and women:
 
 ``` r
 
-hermann
-#> # A tibble: 54 × 8
-#>    edition  year date        temp winner_men        seconds_men winner_women  
-#>      <dbl> <dbl> <date>     <dbl> <chr>                   <dbl> <chr>         
-#>  1       1  1972 1972-04-16    NA Helmut Bode              6686 Lydia Günnewig
-#>  2       2  1973 1973-04-29    14 Helmut Bode              6795 Irmhild Holste
-#>  3       3  1974 1974-04-28    14 Achim Stober             6942 Liane Winter  
-#>  4       4  1975 1975-04-27    11 Klaus-Dieter Holz        6720 Christine Ross
-#>  5       5  1976 1976-04-25    11 Heribert Bulk            6453 Liane Winter  
-#>  6       6  1977 1977-04-24     9 Jim Hodey                6503 Liane Winter  
-#>  7       7  1978 1978-04-30    16 Michael Heine            6856 Liane Winter  
-#>  8       8  1979 1979-04-29     7 Billy Cain               6587 Liane Winter  
-#>  9       9  1980 1980-04-27     9 Dieter Lippe             6706 Liane Winter  
-#> 10      10  1981 1981-04-26    16 Helmut Schmidt           6735 Rotraud Zinner
-#> # ℹ 44 more rows
-#> # ℹ 1 more variable: seconds_women <dbl>
+head(hermann)
+#>   edition year       date temp        winner_men seconds_men   winner_women
+#> 1       1 1972 1972-04-16   NA       Helmut Bode        6686 Lydia Günnewig
+#> 2       2 1973 1973-04-29   14       Helmut Bode        6795 Irmhild Holste
+#> 3       3 1974 1974-04-28   14      Achim Stober        6942   Liane Winter
+#> 4       4 1975 1975-04-27   11 Klaus-Dieter Holz        6720 Christine Ross
+#> 5       5 1976 1976-04-25   11     Heribert Bulk        6453   Liane Winter
+#> 6       6 1977 1977-04-24    9         Jim Hodey        6503   Liane Winter
+#>   seconds_women
+#> 1         12120
+#> 2         10925
+#> 3          8220
+#> 4          9124
+#> 5          7601
+#> 6          7582
 ```
 
 ### [Distributions](https://loelschlaeger.de/oeli/reference/index.html#distribution)
 
-The package has density, distribution, and sampling functions for some
-distributions not included in base R, like the Dirichlet:
+The package has density and sampling functions for some distributions
+not included in base R, like the Dirichlet:
 
 ``` r
 
@@ -183,20 +182,20 @@ data <- correlated_regressors(
   labels = labels, n = n, marginals = marginals, correlation = correlation
 )
 head(data)
-#>   P C         N1          N2         U
-#> 1 1 3 -0.2639087  1.03744770 -1.967141
-#> 2 2 2 -2.6490852 -0.07953713 -1.447575
-#> 3 6 2 -2.9088358  0.76451947 -1.349912
-#> 4 3 1 -2.0271716  0.71366233 -1.203348
-#> 5 2 2 -2.9575259  1.48483964 -1.761985
-#> 6 1 1 -2.3084523  0.69903349 -1.108059
+#>   P C         N1        N2         U
+#> 1 1 3 -2.1834274 0.5453940 -1.968801
+#> 2 2 2 -0.1358212 0.5823053 -1.422969
+#> 3 6 1 -1.4499708 1.0562162 -1.400910
+#> 4 3 1 -2.4775854 0.6340500 -1.184778
+#> 5 2 2 -2.2697111 1.6358316 -1.774595
+#> 6 1 1 -2.6403722 0.6306631 -1.102001
 cor(data)
-#>               P          C         N1           N2           U
-#> P   1.000000000 -0.2764394 -0.1144705 -0.001553849  0.52206175
-#> C  -0.276439406  1.0000000  0.3139378 -0.507244805 -0.74380375
-#> N1 -0.114470491  0.3139378  1.0000000 -0.300000000 -0.30842026
-#> N2 -0.001553849 -0.5072448 -0.3000000  1.000000000  0.07643132
-#> U   0.522061747 -0.7438037 -0.3084203  0.076431315  1.00000000
+#>               P          C          N1           N2           U
+#> P   1.000000000 -0.2822367 -0.09069913 -0.001142265  0.50793223
+#> C  -0.282236707  1.0000000  0.28181688 -0.507851096 -0.76382500
+#> N1 -0.090699126  0.2818169  1.00000000 -0.300000000 -0.28104559
+#> N2 -0.001142265 -0.5078511 -0.30000000  1.000000000  0.09380888
+#> U   0.507932226 -0.7638250 -0.28104559  0.093808882  1.00000000
 ```
 
 ### [Transformation helpers](https://loelschlaeger.de/oeli/reference/index.html#transformation)

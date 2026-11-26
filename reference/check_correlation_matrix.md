@@ -1,7 +1,9 @@
 # Check correlation matrix
 
 These functions check whether the input fulfills the properties of a
-correlation matrix.
+correlation matrix, i.e., whether it is a square, symmetric, and
+positive semi-definite matrix with ones on the diagonal and values
+between -1 and 1.
 
 ## Usage
 
@@ -34,7 +36,8 @@ test_correlation_matrix(x, dim = NULL, tolerance = sqrt(.Machine$double.eps))
 - tolerance:
 
   \[`numeric(1)`\]  
-  A non-negative tolerance value.
+  A non-negative tolerance value, which is used when checking for
+  symmetry, for ones on the diagonal, and for non-negative eigenvalues.
 
 - .var.name:
 
@@ -78,7 +81,7 @@ check_correlation_matrix(M)
 #> [1] "Must have positive eigenvalues only"
 test_correlation_matrix(M)
 #> [1] FALSE
-if (FALSE) { # \dontrun{
-assert_correlation_matrix(M)
-} # }
+try(assert_correlation_matrix(M))
+#> Error in try(assert_correlation_matrix(M)) : 
+#>   Assertion on 'M' failed: Must have positive eigenvalues only.
 ```

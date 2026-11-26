@@ -41,14 +41,14 @@ Other data.frame helpers:
 df <- data.frame("label" = c("A", "B"), "number" = rnorm(10))
 round_data.frame(df, digits = 1)
 #>    label number
-#> 1      A   -0.4
-#> 2      B    1.5
-#> 3      A    0.4
-#> 4      B   -0.7
-#> 5      A    0.8
-#> 6      B    1.0
-#> 7      A    1.0
-#> 8      B    1.4
-#> 9      A    0.2
-#> 10     B   -0.4
+#> 1      A   -0.2
+#> 2      B   -0.5
+#> 3      A    1.3
+#> 4      B   -0.2
+#> 5      A   -0.2
+#> 6      B   -0.1
+#> 7      A    0.7
+#> 8      B   -0.1
+#> 9      A    0.0
+#> 10     B   -0.7
 ```

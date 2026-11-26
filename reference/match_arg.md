@@ -34,11 +34,15 @@ match_arg(arg, choices, several.ok = FALSE, none.ok = FALSE)
 ## Value
 
 The un-abbreviated version of the exact or unique partial match if there
-is one. Otherwise, an error is signaled if `several.ok` is `FALSE` or
-`none.ok` is `FALSE`. When `several.ok` is `TRUE` and (at least) one
-element of `arg` has a match, all un-abbreviated versions of matches are
-returned. When `none.ok` is `TRUE` and `arg` has zero elements,
-`character(0)` is returned.
+is one. Otherwise, an error is signaled. An error is also signaled if
+`arg` has more or fewer elements than allowed.
+
+When `several.ok` is `TRUE` and (at least) one element of `arg` has a
+match, all un-abbreviated versions of matches are returned (elements
+without a match are dropped).
+
+When `none.ok` is `TRUE` and `arg` has zero elements, `character(0)` is
+returned.
 
 ## See also
 
@@ -56,3 +60,16 @@ Other package helpers:
 [`system_information()`](http://loelschlaeger.de/oeli/reference/system_information.md),
 [`unexpected_error()`](http://loelschlaeger.de/oeli/reference/unexpected_error.md),
 [`user_confirm()`](http://loelschlaeger.de/oeli/reference/user_confirm.md)
+
+## Examples
+
+``` r
+match_arg("med", c("mean", "median"))
+#> [1] "median"
+match_arg(c("mea", "med"), c("mean", "median"), several.ok = TRUE)
+#> [1] "mean"   "median"
+match_arg(character(), c("mean", "median"), none.ok = TRUE)
+#> character(0)
+try(match_arg("mode", c("mean", "median")))
+#> Error : `"mode"` must be one of "mean" and "median".
+```

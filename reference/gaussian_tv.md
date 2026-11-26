@@ -30,7 +30,10 @@ gaussian_tv(
 - Sigma1, Sigma2:
 
   \[`matrix(nrow = p, ncol = p)`\]  
-  The covariance matrices.
+  The positive definite covariance matrices.
+
+  If `p = 1`, they can also be single `numeric` values for convenience.
+  Note that they are variances in this case.
 
 - method:
 
@@ -45,12 +48,14 @@ gaussian_tv(
     mixture \\0.5 (f_1 + f_2)\\.
 
   - `"cubature"`: compute overlap via adaptive cubature integration over
-    a bounding box, then convert to TV. Exact but slow for \\p \ge 2\\.
+    a bounding box, then convert to TV. Accurate but slow in higher
+    dimensions. Requires the `{cubature}` package to be installed.
 
 - n:
 
   \[`integer(1)`\]  
-  Number of Monte Carlo samples to draw.
+  Only relevant for the Monte Carlo method. The number of samples to
+  draw, at least `2`.
 
 - tol_equal:
 
@@ -61,19 +66,23 @@ gaussian_tv(
 - eps:
 
   \[`numeric(1)`\]  
-  Only used when `method = "cubature"`. Specifies the total probability
-  mass allowed to lie outside the integration hyper-rectangle across all
-  dimensions. This determines the numerical integration bounds: the
-  function chooses limits so that the probability of a point from either
-  Gaussian falling outside the box is at most `eps`. The bound is split
-  evenly across dimensions via a union bound, so the per-dimension tail
-  probability is approximately `eps / p`. Smaller values produce wider
-  bounds (slower but more accurate integration), while larger values
-  yield narrower bounds (faster but potentially less accurate).
+  Only relevant for the cubature method. A number between `0` and `1`
+  that specifies the total probability mass allowed to lie outside the
+  integration hyper-rectangle across all dimensions. This determines the
+  numerical integration bounds: the function chooses limits so that the
+  probability of a point from either Gaussian falling outside the box is
+  at most `eps`. The bound is split evenly across dimensions via a union
+  bound, so the per-dimension tail probability is approximately
+  `eps / p`. Smaller values produce wider bounds (slower but more
+  accurate integration), while larger values yield narrower bounds
+  (faster but potentially less accurate).
 
 ## Value
 
 The total variation in \[0, 1\].
+
+For the Monte Carlo method, the output is an estimate, which has the
+attribute `"se"` with its standard error.
 
 ## See also
 
@@ -85,7 +94,10 @@ Other simulation helpers:
 [`dmvnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dmvnorm.md),
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 

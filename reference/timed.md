@@ -20,7 +20,7 @@ timed(expression, seconds = Inf, on_time_out = "silent")
 - seconds:
 
   \[`numeric(1)`\]  
-  The number of seconds.
+  The number of seconds. Can be `0` or `Inf` for no time limit.
 
 - on_time_out:
 
@@ -36,7 +36,8 @@ timed(expression, seconds = Inf, on_time_out = "silent")
 ## Value
 
 The value of `expression` or, if the evaluation time exceeded, whatever
-is specified for `on_time_out`.
+is specified for `on_time_out`. Errors thrown by `expression` itself are
+passed on.
 
 ## See also
 

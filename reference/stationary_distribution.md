@@ -20,11 +20,12 @@ stationary_distribution(tpm, soft_fail = FALSE)
 
   \[`logical(1)`\]  
   Return the discrete uniform distribution if the computation of the
-  stationary distribution fails for some reason? Else, throw an error.
+  stationary distribution fails (which is the case if the stationary
+  distribution is not unique)? Else, throw an error.
 
 ## Value
 
-A `numeric` vector.
+A `numeric` vector, the stationary distribution.
 
 ## See also
 

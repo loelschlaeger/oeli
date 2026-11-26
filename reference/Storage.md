@@ -11,13 +11,13 @@ The output depends on the method:
 - `$new()` returns a `Storage` object.
 
 - `$add()`, `$remove()`, and `$print()` invisibly return the `Storage`
-  object (to allow for method chaining)
+  object (to allow for method chaining).
 
-- `$get()` returns the requested element(s)
+- `$get()` returns a `list` of the requested element(s).
 
-- `$number()` returns an `integer`
+- `$number()` returns an `integer`.
 
-- `$indices()` return an `integer` `vector`
+- `$indices()` returns an `integer` `vector`.
 
 ## Setting identifiers
 
@@ -67,7 +67,7 @@ Other package helpers:
 
 - `missing_identifier`:
 
-  \[`logical(1)`\]  
+  \[`logical(1)` \| `NA`\]  
   The default value for not specified identifiers.
 
 - `hide_warnings`:
@@ -138,7 +138,7 @@ Adding an element.
 
 - `missing_identifier`:
 
-  \[`logical(1)` \| NA\]  
+  \[`logical(1)` \| `NA`\]  
   The value for not specified identifiers.
 
 ------------------------------------------------------------------------
@@ -190,7 +190,7 @@ Getting elements.
 
 - `missing_identifier`:
 
-  \[`logical(1)` \| NA\]  
+  \[`logical(1)` \| `NA`\]  
   The value for not specified identifiers.
 
 - `id_names`:
@@ -202,7 +202,7 @@ Getting elements.
 
 ### `Storage$remove()`
 
-removing elements
+Removing elements.
 
 #### Usage
 
@@ -247,13 +247,15 @@ removing elements
 
 - `missing_identifier`:
 
-  \[`logical(1)` \| NA\]  
+  \[`logical(1)` \| `NA`\]  
   The value for not specified identifiers.
 
 - `shift_ids`:
 
   \[`logical(1)`\]  
-  Shift ids when in-between elements are removed?
+  Shift ids when in-between elements are removed? If `FALSE`, the other
+  elements keep their ids and the removed elements are replaced by
+  `NULL`.
 
 ------------------------------------------------------------------------
 
@@ -280,7 +282,7 @@ Computing the number of identified elements.
 
 - `missing_identifier`:
 
-  \[`logical(1)` \| NA\]  
+  \[`logical(1)` \| `NA`\]  
   The value for not specified identifiers.
 
 - `logical`:
@@ -409,7 +411,7 @@ my_storage$get("all") # get all elements
 #> [[5]]
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x556df1eb0110>
+#> <bytecode: 0x6220cfedbb38>
 #> <environment: namespace:base>
 #> 
 my_storage$get(c("text", "!text"))
@@ -430,7 +432,7 @@ my_storage$get(c("text", "!text"), logical = "or")
 #> [[5]]
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x556df1eb0110>
+#> <bytecode: 0x6220cfedbb38>
 #> <environment: namespace:base>
 #> 
 
@@ -442,7 +444,7 @@ my_storage$get(ids = 4:5)
 #> [[2]]
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x556df1eb0110>
+#> <bytecode: 0x6220cfedbb38>
 #> <environment: namespace:base>
 #> 
 my_storage$get(ids = 4:5, id_names = TRUE) # add the ids as names
@@ -452,7 +454,7 @@ my_storage$get(ids = 4:5, id_names = TRUE) # add the ids as names
 #> $`5`
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x556df1eb0110>
+#> <bytecode: 0x6220cfedbb38>
 #> <environment: namespace:base>
 #> 
 ```

@@ -78,12 +78,12 @@ Initializing a new `Dictionary` object.
 
 - `value_names`:
 
-  \[`character(0)`\]  
+  \[[`character()`](https://rdrr.io/r/base/character.html)\]  
   The names of the values connected to a key.
 
 - `value_assert`:
 
-  \[`alist(1)`\]  
+  \[[`alist()`](https://rdrr.io/r/base/list.html)\]  
   For each element in `value_names`, `value_assert` *can* have an
   identically named element of the form `checkmate::assert*(...)`, where
   `...` can be any argument for the assertion function except for the
@@ -102,13 +102,13 @@ Initializing a new `Dictionary` object.
 
 - `alias_choices`:
 
-  \[`NULL` or [`character()`](https://rdrr.io/r/base/character.html)\]  
+  \[`NULL` \| [`character()`](https://rdrr.io/r/base/character.html)\]  
   Optionally possible values for the alias. Can also be `NULL`, then all
   alias values are allowed.
 
 - `dictionary_name`:
 
-  \[`NULL` or [`character()`](https://rdrr.io/r/base/character.html)\]  
+  \[`NULL` \| `character(1)`\]  
   Optionally the name for the dictionary.
 
 ------------------------------------------------------------------------
@@ -127,13 +127,18 @@ Adding an element to the dictionary.
 
   Values for
 
-  - the key variable `key_name` (must be a single `character`),
+  - the key variable `key_name` (must be a single, non-empty
+    `character`),
 
   - the alias variable `alias_name` (optionally, must then be a
     `character` `vector`),
 
   - all the variables specified for `value_names` (if any, they must
     comply to the `value_assert` checks).
+
+#### Returns
+
+Invisibly the `Dictionary` object.
 
 ------------------------------------------------------------------------
 
@@ -150,7 +155,7 @@ Getting elements from the dictionary.
 - `key`:
 
   \[`character(1)`\]  
-  A value for the key variable `key_name`. Use the `$keys` method for
+  A value for the key variable `key_name`. Use the `$keys` field for
   available keys.
 
 - `value`:
@@ -159,6 +164,10 @@ Getting elements from the dictionary.
   One of the elements in `value_names`, selecting the required value.
   Can also be `NULL` (default) for all values connected to the `key`,
   returned as a `list`.
+
+#### Returns
+
+The selected value, or a `list` of all values connected to the `key`.
 
 ------------------------------------------------------------------------
 
@@ -175,8 +184,12 @@ Removing elements from the dictionary (and associated alias, if any).
 - `key`:
 
   \[`character(1)`\]  
-  A value for the key variable `key_name`. Use the `$keys` method for
+  A value for the key variable `key_name`. Use the `$keys` field for
   available keys.
+
+#### Returns
+
+Invisibly the `Dictionary` object.
 
 ------------------------------------------------------------------------
 
@@ -187,6 +200,10 @@ Printing details of the dictionary.
 #### Usage
 
     Dictionary$print()
+
+#### Returns
+
+Invisibly the `Dictionary` object.
 
 ## Examples
 

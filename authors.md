@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/loelschlaeger/oeli/blob/master/DESCRIPTION)
 
 Oelschläger L (2026). *oeli: Some Utilities for Developing Data Science
-Software*. R package version 0.7.9,
+Software*. R package version 0.8.0,
 <https://github.com/loelschlaeger/oeli>.
 
     @Manual{,
       title = {oeli: Some Utilities for Developing Data Science Software},
       author = {Lennart Oelschläger},
       year = {2026},
-      note = {R package version 0.7.9},
+      note = {R package version 0.8.0},
       url = {https://github.com/loelschlaeger/oeli},
     }

@@ -21,7 +21,7 @@ map_indices(indices, n)
 
 - n:
 
-  \[`integer`\]  
+  \[`integer(1)`\]  
   The size of each group of consecutive indices.
 
 ## Value

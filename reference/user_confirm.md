@@ -1,6 +1,8 @@
 # User confirmation
 
-This function asks in an interactive question a binary question.
+This function asks the user a binary question in an interactive R
+session. Note that the question is not asked in a non-interactive
+session, in which case the default decision is returned.
 
 ## Usage
 
@@ -18,7 +20,8 @@ user_confirm(question = "Question?", default = FALSE)
 - default:
 
   \[`logical(1)`\]  
-  The default decision.
+  The default decision, which applies if the user confirms without an
+  answer and in non-interactive sessions.
 
 ## Value
 
@@ -40,3 +43,11 @@ Other package helpers:
 [`print_matrix()`](http://loelschlaeger.de/oeli/reference/print_matrix.md),
 [`system_information()`](http://loelschlaeger.de/oeli/reference/system_information.md),
 [`unexpected_error()`](http://loelschlaeger.de/oeli/reference/unexpected_error.md)
+
+## Examples
+
+``` r
+if (interactive()) {
+  user_confirm("Do you like this function?", default = TRUE)
+}
+```

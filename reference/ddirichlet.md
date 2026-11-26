@@ -30,7 +30,8 @@ rdirichlet(n = 1, concentration)
 - concentration:
 
   \[[`numeric()`](https://rdrr.io/r/base/numeric.html)\]  
-  A concentration vector of the same length as `x`.
+  A vector of positive concentration parameters (of the same length as
+  `x` for `ddirichlet()`).
 
 - log:
 
@@ -47,7 +48,8 @@ rdirichlet(n = 1, concentration)
 For `ddirichlet()`: The density value.
 
 For `rdirichlet()`: If `n = 1` a `vector` of length `p`, else a `matrix`
-of dimension `n` times `p` with samples as rows.
+of dimension `n` times `p` with samples as rows, where `p` is the length
+of `concentration`.
 
 ## See also
 
@@ -59,7 +61,10 @@ Other simulation helpers:
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
 [`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 

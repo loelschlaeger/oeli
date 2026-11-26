@@ -26,12 +26,19 @@ print_matrix(
 - rowdots:
 
   \[`integer(1)`\]  
-  The row number which is replaced by `...`.
+  The row number which is replaced by `...` (together with all following
+  rows except for the last one). All rows are printed if this would hide
+  only a single row.
 
 - coldots:
 
   \[`integer(1)`\]  
-  The column number which is replaced by `...`.
+  The column number which is replaced by `...` (together with all
+  following columns except for the last one). All columns are printed if
+  this would hide only a single column.
+
+  If `x` is a vector, its elements from position `coldots` on are
+  replaced by `...` (except for the last one).
 
 - digits:
 
@@ -41,12 +48,12 @@ print_matrix(
 - label:
 
   \[`character(1)`\]  
-  A label for `x`. Only printed if `simplify = FALSE`.
+  A label for `x`, which is printed in front.
 
 - simplify:
 
   \[`logical(1)`\]  
-  Simplify the output?
+  Print a matrix on a single line?
 
 - details:
 
@@ -88,18 +95,18 @@ print_matrix(x = LETTERS[1:26], label = "letters")
 #> letters : character vector of length 26 
 #> A B C ... Z
 print_matrix(x = 1:3, coldots = 2)
-#> double vector of length 3 
+#> integer vector of length 3 
 #> 1 ... 3
 print_matrix(x = matrix(rnorm(99), ncol = 1), label = "single column matrix")
 #> single column matrix : 99 x 1 matrix of doubles 
-#>        [,1]
-#> [1,]  -0.96
-#> [2,]   0.69
-#> [3,]  -1.83
-#> ...     ...
-#> [99,] -0.66
+#>       [,1]
+#> [1,]  0.92
+#> [2,]  0.78
+#> [3,]  0.07
+#> ...    ...
+#> [99,] 0.49
 print_matrix(x = matrix(1:100, nrow = 1), label = "single row matrix")
-#> single row matrix : 1 x 100 matrix of doubles 
+#> single row matrix : 1 x 100 matrix of integers 
 #>      [,1] [,2] [,3] ... [,100]
 #> [1,]    1    2    3 ...    100
 print_matrix(x = matrix(LETTERS[1:24], ncol = 6), label = "big matrix")

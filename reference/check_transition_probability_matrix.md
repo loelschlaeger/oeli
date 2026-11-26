@@ -1,7 +1,8 @@
 # Check transition probability matrix
 
 These functions check whether the input is a transition probability
-matrix.
+matrix, i.e., a square matrix with values between 0 and 1 and with row
+sums equal to 1.
 
 ## Usage
 
@@ -42,7 +43,8 @@ test_transition_probability_matrix(
 - tolerance:
 
   \[`numeric(1)`\]  
-  A non-negative tolerance value.
+  A non-negative tolerance value, which is used when checking whether
+  the row sums are equal to 1.
 
 - .var.name:
 
@@ -86,7 +88,7 @@ check_transition_probability_matrix(T)
 #> [1] "Must have row sums equal to 1"
 test_transition_probability_matrix(T)
 #> [1] FALSE
-if (FALSE) { # \dontrun{
-assert_transition_probability_matrix(T)
-} # }
+try(assert_transition_probability_matrix(T))
+#> Error in try(assert_transition_probability_matrix(T)) : 
+#>   Assertion on 'T' failed: Must have row sums equal to 1.
 ```

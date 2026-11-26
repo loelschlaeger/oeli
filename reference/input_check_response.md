@@ -45,10 +45,13 @@ input_check_response(
   A prefix for the thrown error message, only relevant if `error` is
   `TRUE`.
 
+  It is formatted via the `{cli}` package and can hence refer to
+  `var_name` in curly brackets (as the default value does).
+
 ## Value
 
 `TRUE` if `check` is `TRUE` (or any element in `check` is `TRUE`, if
-`check` is a `list`) . Else, depending on `error`:
+`check` is a `list`). Else, depending on `error`:
 
 - If `error` is `TRUE`, throws an error.
 
@@ -97,20 +100,34 @@ input_check_response(
 #> [1] TRUE
 
 ### standardized check response
-if (FALSE) { # \dontrun{
+try(
+  input_check_response(
+    check = checkmate::check_character(y),
+    var_name = "y",
+    error = TRUE
+  )
+)
+#> Error : Input `y` is bad: Must be of type 'character', not 'double'
+
+try(
+  input_check_response(
+    check = list(
+      checkmate::check_flag(x),
+      checkmate::check_character(y)
+    ),
+    var_name = "y",
+    error = TRUE
+  )
+)
+#> Error : Input `y` is bad: Either:
+#> - Must be of type 'logical flag', not 'character'
+#> - Must be of type 'character', not 'double'
+
+### no error
 input_check_response(
   check = checkmate::check_character(y),
   var_name = "y",
-  error = TRUE
+  error = FALSE
 )
-
-input_check_response(
-  check = list(
-    checkmate::check_flag(x),
-    checkmate::check_character(y)
-  ),
-  var_name = "y",
-  error = TRUE
-)
-} # }
+#> [1] FALSE
 ```

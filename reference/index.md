@@ -103,7 +103,7 @@ These functions help to index objects.
 These functions help to build a package.
 
 - [`find_namespace_calls()`](http://loelschlaeger.de/oeli/reference/find_namespace_calls.md)
-  : Namespace calls
+  : Find namespace calls
 
 - [`find_pkg_functions()`](http://loelschlaeger.de/oeli/reference/find_pkg_functions.md)
   : Find R functions in a package
@@ -145,6 +145,10 @@ These functions help to simulate something.
   : Measure computation time
 - [`equidistant_vectors()`](http://loelschlaeger.de/oeli/reference/equidistant_vectors.md)
   : Generate equidistant vectors in Euclidean space
+- [`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md)
+  : Generate points of the Halton sequence
+- [`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md)
+  : Generate a Latin hypercube sample
 - [`sample_correlation_matrix()`](http://loelschlaeger.de/oeli/reference/sample_correlation_matrix.md)
   : Sample correlation matrix
 - [`sample_covariance_matrix()`](http://loelschlaeger.de/oeli/reference/sample_covariance_matrix.md)
@@ -153,6 +157,8 @@ These functions help to simulate something.
   : Sample transition probability matrices
 - [`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
   : Simulate Markov chain
+- [`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
+  : Generate points of the Sobol sequence
 - [`timed()`](http://loelschlaeger.de/oeli/reference/timed.md) :
   Interrupt long evaluations
 

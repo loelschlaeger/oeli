@@ -1,6 +1,6 @@
 # Best-possible match of two numeric vectors
 
-This function matches the indices of two numeric vectors as good as
+This function matches the elements of two numeric vectors as well as
 possible (that means with the smallest possible sum of absolute
 deviations).
 
@@ -20,7 +20,9 @@ match_numerics(x, y)
 ## Value
 
 An `integer` vector of length `length(x)` with the positions of `y` in
-`x`.
+`x`, i.e., the \\i\\-th element is the position of the element of `x`
+that is matched with the \\i\\-th element of `y` (hence,
+`x[match_numerics(x, y)]` is aligned with `y`).
 
 ## See also
 
@@ -43,4 +45,6 @@ x <- c(-1, 0, 1)
 y <- c(0.1, 1.5, -1.2)
 match_numerics(x, y)
 #> [1] 2 3 1
+x[match_numerics(x, y)]
+#> [1]  0  1 -1
 ```

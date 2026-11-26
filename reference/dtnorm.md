@@ -5,7 +5,7 @@ distribution.
 
 The function `rtnorm()` samples from a truncated normal distribution.
 
-The function `dttnorm()` and `rttnorm()` compute the density and sample
+The functions `dttnorm()` and `rttnorm()` compute the density and sample
 from a two-sided truncated normal distribution, respectively.
 
 The functions with suffix `_cpp` perform no input checks, hence are
@@ -41,22 +41,25 @@ rttnorm(n = 1, mean, sd, lower, upper, log = FALSE)
 - mean:
 
   \[`numeric(1)`\]  
-  The mean.
+  The mean (of the normal distribution before truncation).
 
 - sd:
 
   \[`numeric(1)`\]  
-  The non-negative standard deviation.
+  The non-negative standard deviation (of the normal distribution before
+  truncation).
 
 - point, lower, upper:
 
   \[`numeric(1)`\]  
-  The truncation point.
+  The truncation point. Can be infinite as long as the truncation region
+  is not empty.
 
 - above:
 
   \[`logical(1)`\]  
-  Truncate from above? Else, from below.
+  Truncate from above (i.e., restrict to values of at most `point`)?
+  Else, from below (i.e., restrict to values of at least `point`).
 
 - log:
 
@@ -100,7 +103,10 @@ Other simulation helpers:
 [`dmvnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dmvnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
 [`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 

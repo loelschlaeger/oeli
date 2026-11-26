@@ -19,7 +19,7 @@ unique_chol(chol)
 - cov:
 
   \[[`matrix()`](https://rdrr.io/r/base/matrix.html)\]  
-  A covariance matrix.
+  A positive definite covariance matrix.
 
   It can also be the zero matrix, in which case the Cholesky root is
   defined as the zero matrix.
@@ -33,13 +33,19 @@ unique_chol(chol)
 - chol:
 
   \[[`numeric()`](https://rdrr.io/r/base/numeric.html)\]  
-  Cholesky root elements.
+  Cholesky root elements, i.e., the `p * (p + 1) / 2` elements of the
+  lower-triangular Cholesky root of a covariance matrix of dimension `p`
+  (column by column).
 
 ## Value
 
 For `cov_to_chol` a `numeric` `vector` of Cholesky root elements.
 
 For `chol_to_cov` a covariance `matrix`.
+
+For `unique_chol` a `numeric` `vector` of Cholesky root elements with a
+non-negative diagonal, which define the same covariance matrix as
+`chol`.
 
 ## See also
 

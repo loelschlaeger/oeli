@@ -51,7 +51,8 @@ test_one_hot_matrix(
 - tolerance:
 
   \[`numeric(1)`\]  
-  A non-negative tolerance value.
+  A non-negative tolerance value, which is used when checking whether
+  the entries are equal to `0` or `1`.
 
 - .var.name:
 
@@ -100,7 +101,7 @@ check_one_hot_matrix(x)
 #> [1] "Each row must contain exactly one 1"
 test_one_hot_matrix(x)
 #> [1] FALSE
-if (FALSE) { # \dontrun{
-assert_one_hot_matrix(x)
-} # }
+try(assert_one_hot_matrix(x))
+#> Error in try(assert_one_hot_matrix(x)) : 
+#>   Assertion on 'x' failed: Each row must contain exactly one 1.
 ```

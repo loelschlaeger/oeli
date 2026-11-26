@@ -22,7 +22,8 @@ unexpected_error(
 - issue_link:
 
   \[`character(1)`\]  
-  The URL to an issues site.
+  The URL to the issues site of a GitHub repository (of the form
+  `"https://github.com/<user>/<repository>/issues"`).
 
 ## Value
 
@@ -44,3 +45,14 @@ Other package helpers:
 [`print_matrix()`](http://loelschlaeger.de/oeli/reference/print_matrix.md),
 [`system_information()`](http://loelschlaeger.de/oeli/reference/system_information.md),
 [`user_confirm()`](http://loelschlaeger.de/oeli/reference/user_confirm.md)
+
+## Examples
+
+``` r
+try(unexpected_error())
+#> Error : Oops, an unexpected error occurred.
+#> ℹ Please submit an issue here: https://github.com/loelschlaeger/oeli/issues
+try(unexpected_error(msg = "This case should not occur."))
+#> Error : This case should not occur.
+#> ℹ Please submit an issue here: https://github.com/loelschlaeger/oeli/issues
+```

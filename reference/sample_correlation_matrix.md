@@ -26,8 +26,8 @@ sample_correlation_matrix(dim, df = dim, scale = diag(dim))
 - scale:
 
   \[[`matrix()`](https://rdrr.io/r/base/matrix.html)\]  
-  The scale covariance matrix of the inverse Wishart distribution of
-  dimension `dim`.
+  The positive definite scale covariance matrix of the inverse Wishart
+  distribution of dimension `dim`.
 
 ## Value
 
@@ -53,8 +53,8 @@ Other matrix helpers:
 
 ``` r
 sample_correlation_matrix(dim = 3)
-#>           [,1]      [,2]      [,3]
-#> [1,] 1.0000000 0.2215534 0.5523397
-#> [2,] 0.2215534 1.0000000 0.8679107
-#> [3,] 0.5523397 0.8679107 1.0000000
+#>            [,1]       [,2]       [,3]
+#> [1,]  1.0000000 -0.9974547 -0.9959783
+#> [2,] -0.9974547  1.0000000  0.9975421
+#> [3,] -0.9959783  0.9975421  1.0000000
 ```

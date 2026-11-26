@@ -21,7 +21,7 @@ Simulation results can be saved to disk, allowing you to restore the
 results if the R session is interrupted or crashes before the simulation
 completes. To enable backup, set `backup = TRUE` in the `$go()` method,
 which will create a backup directory at the location specified by
-`path`. To restore, use `Simulator$initialize(use_backup = path)`.
+`path`. To restore, use `Simulator$new(use_backup = path)`.
 
 ### More runs and re-run
 
@@ -60,7 +60,10 @@ Other simulation helpers:
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
 [`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Active bindings
 
@@ -193,7 +196,7 @@ object <- Simulator$new(verbose = TRUE)
 
 # 2. Define function `f` and arguments (if any):
 f <- function(x, y = 1) {
-  Sys.sleep(runif(1)) # to see progress updates
+  Sys.sleep(0.1) # to see progress updates
   x + y
 }
 x_args <- list(1, 2)
@@ -216,7 +219,7 @@ path <- file.path(
   paste0("backup_", format(Sys.time(), "%Y-%m-%d-%H-%M-%S"))
 )
 object$go(runs = 2, backup = TRUE, path = path)
-#> Saving backup to path /tmp/RtmpiyYQ1V/backup_2026-10-20-06-09-33.
+#> Saving backup to path /tmp/RtmpOg3CGW/backup_2026-11-26-16-34-29.
 #> Started simulation with 4 cases...
 #> Simulation complete, 0 cases failed.
 
@@ -225,10 +228,10 @@ object$results
 #> # A tibble: 4 × 4
 #>   .case .seconds       .input           .output  
 #>   <int> <drtn>         <list>           <list>   
-#> 1     1 0.5169246 secs <named list [1]> <dbl [1]>
-#> 2     2 0.2302401 secs <named list [1]> <dbl [1]>
-#> 3     3 0.6743555 secs <named list [1]> <dbl [1]>
-#> 4     4 0.6663280 secs <named list [1]> <dbl [1]>
+#> 1     1 0.1002071 secs <named list [1]> <dbl [1]>
+#> 2     2 0.1002038 secs <named list [1]> <dbl [1]>
+#> 3     3 0.1002159 secs <named list [1]> <dbl [1]>
+#> 4     4 0.1002307 secs <named list [1]> <dbl [1]>
 
 # 6. Check if cases are pending or if an error occurred:
 object$cases
@@ -242,7 +245,6 @@ object$cases
 
 # 7. Restore simulation results from backup:
 object_restored <- Simulator$new(use_backup = path)
-#> Loaded <Simulator> and 4 cases from backup.
 print(object_restored)
 #> • Total cases: 4
 #> → Pending cases: 0
@@ -252,6 +254,4 @@ if (FALSE) all.equal(object, object_restored) # \dontrun{}
 
 # 8. Run more simulations and pending simulations (if any):
 object_restored$go(runs = 2)
-#> Started simulation with 4 cases...
-#> Simulation complete, 0 cases failed.
 ```

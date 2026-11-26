@@ -1,7 +1,8 @@
 # Try an expression silently
 
 This function tries to execute `expr` and returns a string with the
-error message if the execution failed.
+error message if the execution failed. Additionally, warnings are
+suppressed.
 
 ## Usage
 
@@ -39,8 +40,10 @@ Other function helpers:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 try_silent(1 + 1)
+#> [1] 2
 try_silent(1 + "1")
-} # }
+#> [1] "Error in 1 + \"1\" : non-numeric argument to binary operator\n"
+#> attr(,"class")
+#> [1] "fail"
 ```

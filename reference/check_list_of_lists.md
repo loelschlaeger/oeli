@@ -1,7 +1,7 @@
 # Check list of lists
 
-These functions check whether the input is a list that contains list
-elements.
+These functions check whether the input is a list that contains only
+list elements.
 
 ## Usage
 
@@ -61,7 +61,7 @@ check_list_of_lists(L)
 #> [1] "Check for element 3 failed: Must be of type 'list', not 'double'"
 test_list_of_lists(L)
 #> [1] FALSE
-if (FALSE) { # \dontrun{
-assert_list_of_lists(L)
-} # }
+try(assert_list_of_lists(L))
+#> Error in try(assert_list_of_lists(L)) : 
+#>   Assertion on 'L' failed: Check for element 3 failed: Must be of type 'list', not 'double'.
 ```

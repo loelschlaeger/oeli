@@ -1,13 +1,13 @@
 # Mixture of normal distributions
 
 The function `dmixnorm()` computes the density of a mixture of
-multivariate normal distribution.
+multivariate normal distributions.
 
 The function `pmixnorm()` computes the cumulative distribution function
-of a mixture of multivariate normal distribution.
+of a mixture of multivariate normal distributions.
 
 The function `rmixnorm()` samples from a mixture of multivariate normal
-distribution.
+distributions.
 
 The functions with suffix `_cpp` perform no input checks, hence are
 faster.
@@ -65,10 +65,14 @@ rmixnorm(n = 1, mean, Sigma, proportions, log = FALSE)
   \[`matrix(nrow = p^2, ncol = c)`\]  
   The vectorized covariance matrices for each component in columns.
 
+  For `dmixnorm()`, they must be positive definite. For `rmixnorm()`,
+  they must be positive definite or zero.
+
 - proportions:
 
   \[`numeric(c)`\]  
-  The non-negative mixing proportions for each components.
+  The non-negative mixing proportions for each component, of which at
+  least one must be positive.
 
   If proportions do not sum to unity, they are rescaled to do so.
 
@@ -137,7 +141,10 @@ Other simulation helpers:
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
 [`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 

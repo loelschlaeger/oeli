@@ -42,12 +42,16 @@ Other function helpers:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 what <- function(s) {
   Sys.sleep(s)
   return(s)
 }
-args <- list(s = 1)
+args <- list(s = 0.1)
 do.call_timed(what = what, args = args)
-} # }
+#> $result
+#> [1] 0.1
+#> 
+#> $time
+#> Time difference of 0.1001544 secs
+#> 
 ```

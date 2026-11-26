@@ -53,7 +53,8 @@ A `ggplot` object.
   [`sticker`](https://rdrr.io/pkg/hexSticker/man/sticker.html) and
   requires the packages ggplot2 and hexSticker to be installed.
 
-- Use `use_logo` to set up the logo for a package.
+- Use `use_logo()` from the `{usethis}` package to set up the logo for a
+  package.
 
 ## See also
 

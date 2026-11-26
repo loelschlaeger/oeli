@@ -25,13 +25,13 @@ sample_covariance_matrix(dim, df = dim, scale = diag(dim), diag = FALSE)
 - scale:
 
   \[[`matrix()`](https://rdrr.io/r/base/matrix.html)\]  
-  The scale covariance matrix of the inverse Wishart distribution of
-  dimension `dim`.
+  The positive definite scale covariance matrix of the inverse Wishart
+  distribution of dimension `dim`.
 
 - diag:
 
   \[`logical(1)`\]  
-  Diagonal matrix?
+  Return a diagonal matrix (by setting the covariances to zero)?
 
 ## Value
 
@@ -57,8 +57,8 @@ Other matrix helpers:
 
 ``` r
 sample_covariance_matrix(dim = 3)
-#>            [,1]       [,2]        [,3]
-#> [1,]  35.252927 -1.5694679 -10.3216283
-#> [2,]  -1.569468  0.2062862   0.4207078
-#> [3,] -10.321628  0.4207078   3.2418538
+#>            [,1]      [,2]      [,3]
+#> [1,]   277.8455 -1547.210 -357.8158
+#> [2,] -1547.2101  8648.117 1998.0351
+#> [3,]  -357.8158  1998.035  461.9805
 ```

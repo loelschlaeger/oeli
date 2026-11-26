@@ -1,7 +1,7 @@
 # Get indices of matrix diagonal
 
-This function returns the indices of the diagonal elements of a
-quadratic matrix.
+This function returns the indices of the diagonal elements of a square
+matrix.
 
 ## Usage
 
@@ -18,7 +18,7 @@ matrix_diagonal_indices(n, triangular = NULL)
 
 - triangular:
 
-  \[`NULL` or `character(1)`\]  
+  \[`NULL` \| `character(1)`\]  
   If `NULL` (default), all elements of the matrix are considered. If
   `"lower"` (`"upper"`), only the lower- (upper-) triangular matrix is
   considered.

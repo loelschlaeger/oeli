@@ -56,6 +56,6 @@ system_information()
 #> [1] "unix"
 #> 
 #> $rversion
-#> [1] ‘4.6.1’
+#> [1] ‘4.6.2’
 #> 
 ```

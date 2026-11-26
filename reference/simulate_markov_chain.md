@@ -29,7 +29,8 @@ simulate_markov_chain(Gamma, T, delta = oeli::stationary_distribution(Gamma))
 
 ## Value
 
-A `numeric` vector of length `T` with states.
+A `numeric` vector of length `T` with the states, which are numbered
+from `1` to `nrow(Gamma)`.
 
 ## See also
 
@@ -41,7 +42,10 @@ Other simulation helpers:
 [`dmvnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dmvnorm.md),
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
-[`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md)
+[`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 
@@ -49,5 +53,5 @@ Other simulation helpers:
 Gamma <- matrix(c(0.8, 0.2, 0.3, 0.7), byrow = TRUE, nrow = 2)
 delta <- c(0.6, 0.4)
 simulate_markov_chain(Gamma = Gamma, T = 20, delta = delta)
-#>  [1] 2 2 2 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1
+#>  [1] 2 2 2 2 1 1 1 1 1 1 2 2 1 1 1 1 1 2 1 1
 ```

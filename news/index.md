@@ -1,6 +1,35 @@
 # Changelog
 
+## oeli 0.8.0
+
+- Added functions
+  [`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md),
+  [`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+  and
+  [`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md)
+  that generate space-filling points in the unit cube.
+
+- Moved [benchmarkme](https://github.com/csgillespie/benchmarkme),
+  [cubature](https://bnaras.github.io/cubature/),
+  [dplyr](https://dplyr.tidyverse.org),
+  [future](https://future.futureverse.org),
+  [future.apply](https://future.apply.futureverse.org),
+  [glue](https://glue.tidyverse.org/),
+  [progressr](https://progressr.futureverse.org),
+  [SimMultiCorrData](https://github.com/AFialkowski/SimMultiCorrData),
+  and [tibble](https://tibble.tidyverse.org/) from `Imports` to
+  `Suggests`. The functions that need them check whether they are
+  installed.
+
+- Improved error messages.
+
+- Small bug fixes.
+
+- Small documentation fixes.
+
 ## oeli 0.7.9
+
+CRAN release: 2026-10-20
 
 - Moved [ggplot2](https://ggplot2.tidyverse.org) and
   [hexSticker](https://github.com/GuangchuangYu/hexSticker) from

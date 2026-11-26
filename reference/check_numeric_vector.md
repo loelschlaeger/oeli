@@ -182,7 +182,7 @@ check_numeric_vector(x)
 #> [1] "Must be of type 'numeric', not 'character'"
 test_numeric_vector(x)
 #> [1] FALSE
-if (FALSE) { # \dontrun{
-assert_numeric_vector(x)
-} # }
+try(assert_numeric_vector(x))
+#> Error in try(assert_numeric_vector(x)) : 
+#>   Assertion on 'x' failed: Must be of type 'numeric', not 'character'.
 ```

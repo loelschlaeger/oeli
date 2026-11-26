@@ -1,7 +1,8 @@
 # Check probability vector
 
 These functions check whether the input fulfills the properties of a
-probability vector.
+probability vector, i.e., whether it is a numeric vector with values
+between 0 and 1 that add up to 1.
 
 ## Usage
 
@@ -34,7 +35,8 @@ test_probability_vector(x, len = NULL, tolerance = sqrt(.Machine$double.eps))
 - tolerance:
 
   \[`numeric(1)`\]  
-  A non-negative tolerance value.
+  A non-negative tolerance value, which is used when checking whether
+  the values add up to 1.
 
 - .var.name:
 
@@ -76,7 +78,7 @@ check_probability_vector(p)
 #> [1] "Must add up to 1"
 test_probability_vector(p)
 #> [1] FALSE
-if (FALSE) { # \dontrun{
-assert_probability_vector(p)
-} # }
+try(assert_probability_vector(p))
+#> Error in try(assert_probability_vector(p)) : 
+#>   Assertion on 'p' failed: Must add up to 1.
 ```

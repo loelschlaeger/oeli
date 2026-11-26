@@ -38,15 +38,19 @@ correlated_regressors(
 
   discrete distributions
 
-  :   - Poisson: `list(type = "poisson", lambda = ...)`
+  :   - Poisson: `list(type = "poisson", lambda = ...)` with a positive
+        `lambda`
 
-      - categorical: `list(type = "categorical", p = c(...))`
+      - categorical: `list(type = "categorical", p = c(...))` with a
+        probability vector `p`
 
   continuous distributions
 
-  :   - normal: `list(type = "normal", mean = ..., sd = ...)`
+  :   - normal: `list(type = "normal", mean = ..., sd = ...)` with a
+        positive `sd`
 
-      - uniform: `list(type = "uniform", min = ..., max = ...)`
+      - uniform: `list(type = "uniform", min = ..., max = ...)` with
+        `min` smaller than `max`
 
 - correlation:
 
@@ -64,9 +68,15 @@ correlated_regressors(
 
 A `data.frame` with `n` rows and `length(labels)` columns.
 
-## References
+## Details
 
-This function heavily depends on the `{SimMultiCorrData}` package.
+Regressors with custom marginal distributions are simulated via the
+`{SimMultiCorrData}` package, which is only suggested by this package
+and hence needs to be installed in this case.
+
+In general, not every correlation is possible for given marginal
+distributions. A correlation outside the possible range is replaced by
+the closest possible value, in which case a warning is thrown.
 
 ## See also
 
@@ -78,7 +88,10 @@ Other simulation helpers:
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
 [`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 
@@ -104,10 +117,10 @@ data <- correlated_regressors(
 )
 head(data)
 #>   P C         N1         N2         U
-#> 1 1 3  0.2303533 -0.6720559 -1.966467
-#> 2 3 3 -1.4359753 -1.7488395 -1.243314
-#> 3 3 1  1.4865290 -0.7830588 -1.050264
-#> 4 2 3 -0.7761238  0.1553673 -1.687554
-#> 5 1 2 -0.7579894  0.8989081 -1.632314
-#> 6 2 2 -4.0991499  1.0853635 -1.663881
+#> 1 3 1 -3.3263233  1.0655265 -1.089865
+#> 2 3 3 -1.5466858 -1.6947529 -1.214061
+#> 3 2 3  2.9071016 -1.4770668 -1.373009
+#> 4 2 2 -1.2610755  0.3922861 -1.538203
+#> 5 1 2 -0.7259243  0.8832430 -1.642104
+#> 6 1 3 -3.1805927  0.6366106 -1.893789
 ```

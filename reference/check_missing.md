@@ -66,7 +66,6 @@ g()
 h <- function(x) {
   assert_missing(x)
 }
-if (FALSE) { # \dontrun{
-h()
-} # }
+try(h())
+#> Error in h() : Assertion on 'x' failed: Argument needs a value.
 ```

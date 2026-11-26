@@ -36,11 +36,12 @@ quiet(x, print_cat = TRUE, message = TRUE, warning = TRUE)
 
 ## Value
 
-Invisibly the expression `x`.
+Invisibly the value of `x`.
 
 ## References
 
-This function is a modified version of `quiet`.
+This function is a modified version of `quiet()` from the `{spsUtil}`
+package.
 
 ## See also
 

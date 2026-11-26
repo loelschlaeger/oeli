@@ -24,7 +24,8 @@ function_defaults(f, exclude = NULL)
 
 ## Value
 
-A named `list`.
+A named `list` of the default values as (unevaluated) expressions, which
+is empty if no argument of `f` has a default value.
 
 ## See also
 

@@ -1,7 +1,8 @@
 # Check covariance matrix
 
 These functions check whether the input fulfills the properties of a
-covariance matrix.
+covariance matrix, i.e., whether it is a square, symmetric, and positive
+semi-definite matrix of finite numbers.
 
 ## Usage
 
@@ -34,7 +35,8 @@ test_covariance_matrix(x, dim = NULL, tolerance = sqrt(.Machine$double.eps))
 - tolerance:
 
   \[`numeric(1)`\]  
-  A non-negative tolerance value.
+  A non-negative tolerance value, which is used when checking for
+  symmetry and for non-negative eigenvalues.
 
 - .var.name:
 
@@ -78,7 +80,7 @@ check_covariance_matrix(M)
 #> [1] "Must have positive eigenvalues only"
 test_covariance_matrix(M)
 #> [1] FALSE
-if (FALSE) { # \dontrun{
-assert_covariance_matrix(M)
-} # }
+try(assert_covariance_matrix(M))
+#> Error in try(assert_covariance_matrix(M)) : 
+#>   Assertion on 'M' failed: Must have positive eigenvalues only.
 ```

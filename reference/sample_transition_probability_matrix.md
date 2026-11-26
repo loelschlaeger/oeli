@@ -1,6 +1,6 @@
 # Sample transition probability matrices
 
-This function returns a random, squared matrix of dimension `dim` that
+This function returns a random, square matrix of dimension `dim` that
 fulfills the properties of a transition probability matrix.
 
 ## Usage
@@ -45,8 +45,8 @@ Other matrix helpers:
 
 ``` r
 sample_transition_probability_matrix(dim = 3)
-#>           [,1]       [,2]       [,3]
-#> [1,] 0.7451243 0.07898179 0.17589389
-#> [2,] 0.3681475 0.54829166 0.08356088
-#> [3,] 0.1707976 0.15542209 0.67378034
+#>            [,1]       [,2]      [,3]
+#> [1,] 0.52349559 0.08766808 0.3888363
+#> [2,] 0.09063883 0.71792649 0.1914347
+#> [3,] 0.07468053 0.07422213 0.8510973
 ```

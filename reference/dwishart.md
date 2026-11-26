@@ -25,7 +25,7 @@ rwishart(n = 1, df, scale, inv = FALSE)
 - x:
 
   \[[`matrix()`](https://rdrr.io/r/base/matrix.html)\]  
-  A covariance matrix of dimension `p`.
+  A positive definite covariance matrix of dimension `p`.
 
 - df:
 
@@ -35,7 +35,7 @@ rwishart(n = 1, df, scale, inv = FALSE)
 - scale:
 
   \[[`matrix()`](https://rdrr.io/r/base/matrix.html)\]  
-  The scale covariance matrix of dimension `p`.
+  The positive definite scale covariance matrix of dimension `p`.
 
 - log:
 
@@ -45,7 +45,7 @@ rwishart(n = 1, df, scale, inv = FALSE)
 - inv:
 
   \[`logical(1)`\]  
-  Use this inverse Wishart distribution?
+  Use the inverse Wishart distribution?
 
 - n:
 
@@ -70,7 +70,10 @@ Other simulation helpers:
 [`dmvnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dmvnorm.md),
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 

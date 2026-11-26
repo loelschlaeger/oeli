@@ -28,7 +28,7 @@ A `list`.
 
 ## References
 
-Based on https://stackoverflow.com/a/19274414.
+Based on <https://stackoverflow.com/a/19274414>.
 
 ## See also
 

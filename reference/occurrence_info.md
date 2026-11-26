@@ -28,7 +28,9 @@ occurrence_info(x, relative = FALSE, named = FALSE)
 
 ## Value
 
-A [`character()`](https://rdrr.io/r/base/character.html).
+A [`character()`](https://rdrr.io/r/base/character.html) with one
+element per column of `x`, where the values are sorted by decreasing
+occurrence.
 
 ## See also
 

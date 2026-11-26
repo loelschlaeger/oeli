@@ -68,15 +68,18 @@ rmvnorm(n = 1, mean, Sigma, log = FALSE)
   \[[`matrix()`](https://rdrr.io/r/base/matrix.html)\]  
   The covariance matrix of dimension `p`.
 
+  For `dmvnorm()`, it must be positive definite.
+
   For `rmvnorm()`, arbitrary dimensions (i.e., full rows and
-  corresponding columns) of `Sigma` can be `0`.
+  corresponding columns) of `Sigma` can be `0`, and the remaining
+  dimensions must be positive definite.
 
   For the functions without suffix `_cpp` and if `p = 1`, it can also be
-  a single `numeric` for convenience. Note that `Sigma` is this case is
+  a single `numeric` for convenience. Note that `Sigma` in this case is
   a variance, which is a different format than in
   [`stats::dnorm()`](https://rdrr.io/r/stats/Normal.html) or
-  [`stats::rnorm`](https://rdrr.io/r/stats/Normal.html), which require a
-  standard deviation.
+  [`stats::rnorm()`](https://rdrr.io/r/stats/Normal.html), which require
+  a standard deviation.
 
 - log:
 
@@ -153,7 +156,10 @@ Other simulation helpers:
 [`dtnorm_cpp()`](http://loelschlaeger.de/oeli/reference/dtnorm.md),
 [`dwishart_cpp()`](http://loelschlaeger.de/oeli/reference/dwishart.md),
 [`gaussian_tv()`](http://loelschlaeger.de/oeli/reference/gaussian_tv.md),
-[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md)
+[`halton_points()`](http://loelschlaeger.de/oeli/reference/halton_points.md),
+[`lhs_points()`](http://loelschlaeger.de/oeli/reference/lhs_points.md),
+[`simulate_markov_chain()`](http://loelschlaeger.de/oeli/reference/simulate_markov_chain.md),
+[`sobol_points()`](http://loelschlaeger.de/oeli/reference/sobol_points.md)
 
 ## Examples
 

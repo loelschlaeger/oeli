@@ -27,7 +27,8 @@ matrix_indices(x, prefix = "", exclude_diagonal = FALSE)
 
 ## Value
 
-A `character` `vector`.
+A `character` `vector` with one element per matrix element (in
+column-major order).
 
 ## See also
 

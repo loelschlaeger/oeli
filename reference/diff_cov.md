@@ -32,7 +32,7 @@ M(ranking = seq_len(dim), dim)
 - dim:
 
   \[`integer(1)`\]  
-  The matrix dimension.
+  The matrix dimension, at least `2`.
 
 - ranking:
 
@@ -41,7 +41,11 @@ M(ranking = seq_len(dim), dim)
 
 ## Value
 
-A (differenced or un-differenced) covariance `matrix`.
+For `diff_cov()` and `undiff_cov()`, a (differenced or un-differenced)
+covariance `matrix`.
+
+For `delta()` and `M()`, a `matrix` with `dim - 1` rows and `dim`
+columns for taking differences.
 
 ## Details
 
@@ -51,7 +55,7 @@ differenced vector \$\$\tilde x = (x_1 - x_k, x_2 - x_k, \dots, x_n -
 x_k)',\$\$ excluding the \\k\\th element (hence, \\\tilde x\\ is of
 dimension \\(n - 1) \times 1\\). Formally, \\\tilde x = \Delta_k x\\,
 where \\\Delta_k\\ is a difference operator that depends on the
-reference row \\k\\. More precise, \\\Delta_k\\ is the identity matrix
+reference row \\k\\. More precisely, \\\Delta_k\\ is the identity matrix
 of dimension \\n\\ without row \\k\\ and with \\-1\\s in column \\k\\.
 The difference operator \\\Delta_k\\ can be computed via
 `delta(ref = k, dim = n)`.
@@ -59,18 +63,21 @@ The difference operator \\\Delta_k\\ can be computed via
 Then, \\\tilde x \sim N(0, \tilde \Sigma)\\, where \$\$\tilde{\Sigma} =
 \Delta_k \Sigma \Delta_k'\$\$ is the differenced covariance matrix with
 respect to row \\k = 1,\dots,n\\. The differenced covariance matrix
-\\\tilde \Sigma\\ can be computed via `diff_delta(Sigma, ref = k)`.
+\\\tilde \Sigma\\ can be computed via `diff_cov(Sigma, ref = k)`.
 
 Since \\\Delta_k\\ is a non-bijective mapping, \\\Sigma\\ cannot be
 uniquely restored from \\\tilde \Sigma\\. However, it is possible to
 compute a non-unique solution \\\Sigma_0\\, such that \\\Delta_k
-\Sigma_0 \Delta_k = \tilde \Sigma\\. For such a non-unique solution, we
+\Sigma_0 \Delta_k' = \tilde \Sigma\\. For such a non-unique solution, we
 add a column and a row of zeros at column and row number \\k\\ to
 \\\tilde{\Sigma}\\, respectively. An "un-differenced" covariance matrix
-\\\Sigma_0\\ can be computed via `undiff_delta(Sigma_diff, ref = k)`.
+\\\Sigma_0\\ can be computed via `undiff_cov(Sigma_diff, ref = k)`.
 
-As a alternative to \\\Delta_k\\, the function `M()` returns a matrix
-for taking differences such that the resulting vector is negative.
+As an alternative to \\\Delta_k\\, the function `M()` returns a matrix
+for taking differences of the elements that are adjacent in `ranking`,
+i.e., the \\i\\th element of `M(ranking, dim) %*% x` equals
+`x[ranking[i + 1]] - x[ranking[i]]`. Hence, the resulting vector has no
+positive element if `ranking` orders the elements of `x` decreasingly.
 
 ## See also
 

@@ -1,11 +1,18 @@
 # Check if two objects have identical structure
 
 This function determines whether two objects have the same structure,
+where
 
-- which includes the [`mode`](https://rdrr.io/r/base/mode.html),
-  [`class`](https://rdrr.io/r/base/class.html) and dimension
+- two lists have the same structure if they have the same length and
+  their elements (compared in order and recursively) have the same
+  [`mode`](https://rdrr.io/r/base/mode.html) and length,
 
-- but does *not* include concrete values or attributes.
+- and two other objects have the same structure if they have the same
+  [`class`](https://rdrr.io/r/base/class.html) and the same dimension
+  (or the same length, if they have no dimension).
+
+Note that concrete values, names, and other attributes are *not*
+compared.
 
 ## Usage
 
@@ -54,4 +61,6 @@ identical_structure(diag(2), matrix(rnorm(4), 2, 2))
 #> [1] TRUE
 identical_structure(diag(2), data.frame(diag(2)))
 #> [1] FALSE
+identical_structure(list(1, "a"), list(2, "b"))
+#> [1] TRUE
 ```
