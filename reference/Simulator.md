@@ -219,7 +219,7 @@ path <- file.path(
   paste0("backup_", format(Sys.time(), "%Y-%m-%d-%H-%M-%S"))
 )
 object$go(runs = 2, backup = TRUE, path = path)
-#> Saving backup to path /tmp/RtmpOg3CGW/backup_2026-11-26-16-34-29.
+#> Saving backup to path /tmp/RtmppjKeGk/backup_2026-11-26-16-56-06.
 #> Started simulation with 4 cases...
 #> Simulation complete, 0 cases failed.
 
@@ -228,10 +228,10 @@ object$results
 #> # A tibble: 4 × 4
 #>   .case .seconds       .input           .output  
 #>   <int> <drtn>         <list>           <list>   
-#> 1     1 0.1002071 secs <named list [1]> <dbl [1]>
-#> 2     2 0.1002038 secs <named list [1]> <dbl [1]>
-#> 3     3 0.1002159 secs <named list [1]> <dbl [1]>
-#> 4     4 0.1002307 secs <named list [1]> <dbl [1]>
+#> 1     1 0.1002572 secs <named list [1]> <dbl [1]>
+#> 2     2 0.1002471 secs <named list [1]> <dbl [1]>
+#> 3     3 0.1002874 secs <named list [1]> <dbl [1]>
+#> 4     4 0.1002598 secs <named list [1]> <dbl [1]>
 
 # 6. Check if cases are pending or if an error occurred:
 object$cases

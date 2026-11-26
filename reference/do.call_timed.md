@@ -52,6 +52,6 @@ do.call_timed(what = what, args = args)
 #> [1] 0.1
 #> 
 #> $time
-#> Time difference of 0.1001544 secs
+#> Time difference of 0.1001704 secs
 #> 
 ```
