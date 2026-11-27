@@ -42,9 +42,10 @@ Other package helpers:
 ## Examples
 
 ``` r
+# \donttest{
 system_information()
 #> $machine
-#> [1] "AMD EPYC 9V74 80-Core Processor"
+#> [1] "AMD EPYC 7763 64-Core Processor"
 #> 
 #> $cores
 #> [1] 4
@@ -58,4 +59,5 @@ system_information()
 #> $rversion
 #> [1] ‘4.6.2’
 #> 
+# }
 ```
