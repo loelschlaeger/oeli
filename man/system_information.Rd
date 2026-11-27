@@ -20,7 +20,9 @@ A \code{list} with elements:
 This function returns a \code{list} of general system level information.
 }
 \examples{
+\donttest{
 system_information()
+}
 }
 \seealso{
 Other package helpers:

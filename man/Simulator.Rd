@@ -54,7 +54,8 @@ progressr::handlers(
 }
 }
 \examples{
-\dontshow{if (all(vapply(c("dplyr", "future.apply", "glue", "progressr", "tibble"), requireNamespace, logical(1), quietly = TRUE))) withAutoprint(\{ # examplesIf}
+\dontshow{if (all(vapply(c("dplyr", "future.apply", "glue", "progressr", "tibble"), function(x) nzchar(system.file(package = x)), logical(1)))) withAutoprint(\{ # examplesIf}
+\donttest{
 # 1. Initialize a new simulation setup:
 object <- Simulator$new(verbose = TRUE)
 
@@ -92,6 +93,7 @@ print(object_restored)
 
 # 8. Run more simulations and pending simulations (if any):
 object_restored$go(runs = 2)
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -18,7 +18,9 @@
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' system_information()
+#' }
 
 system_information <- function() {
 

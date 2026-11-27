@@ -45,7 +45,8 @@
 #' @family simulation helpers
 #' @export
 #'
-#' @examplesIf all(vapply(c("dplyr", "future.apply", "glue", "progressr", "tibble"), requireNamespace, logical(1), quietly = TRUE))
+#' @examplesIf all(vapply(c("dplyr", "future.apply", "glue", "progressr", "tibble"), function(x) nzchar(system.file(package = x)), logical(1)))
+#' \donttest{
 #' # 1. Initialize a new simulation setup:
 #' object <- Simulator$new(verbose = TRUE)
 #'
@@ -83,6 +84,7 @@
 #'
 #' # 8. Run more simulations and pending simulations (if any):
 #' object_restored$go(runs = 2)
+#' }
 
 Simulator <- R6::R6Class(
 
